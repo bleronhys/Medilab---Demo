@@ -13,7 +13,7 @@ if(isset($_POST['submit'])){
     
     $password = password_hash($tempPassword, PASSWORD_DEFAULT);
 
-    if(empty($name)|| empty($lastname) || empty($username) || empty($diagnosis) || empty($password) || empty($treatment)){
+    if(empty($name)|| empty($lastname) || empty($username) || empty($diagnosis) || empty($password) || empty($treatment )){
         echo "You need to fill all the fields.";
     }
     else{
