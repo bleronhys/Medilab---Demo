@@ -54,6 +54,7 @@ $users = $prep->fetchAll();
                         <td><?php echo $user['lastname'];?></td>
                         <td><?php echo $user['username'];?></td>
                         <td><?php echo $user['diagnosis'];?></td>
+                        <!-- <td><?php echo $user['treatment'];?></td> -->
                      </tr>
                      <?php } ?>
                </tbody>

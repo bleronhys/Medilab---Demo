@@ -9,10 +9,11 @@ if(isset($_POST['submit'])){
     $username = $_POST['username'];
     $diagnosis = $_POST['diagnosis'];
     $tempPassword = $_POST['password'];
+    $treatment = $_POST['treatment'];
     
     $password = password_hash($tempPassword, PASSWORD_DEFAULT);
 
-    if(empty($name)|| empty($lastname) || empty($username) || empty($diagnosis) || empty($password)){
+    if(empty($name)|| empty($lastname) || empty($username) || empty($diagnosis) || empty($password) || empty($treatment)){
         echo "You need to fill all the fields.";
     }
     else{
@@ -27,8 +28,8 @@ if(isset($_POST['submit'])){
             header("refresh:2; url=register.php");
         }
         else{
-            $sql = "INSERT INTO patients (name, lastname, username, diagnosis, password) VALUES
-            (:name, :lastname, :username, :diagnosis, :password)";
+            $sql = "INSERT INTO patients (name, lastname, username, diagnosis, password,treatment) VALUES
+            (:name, :lastname, :username, :diagnosis, :password, :treatment)";
 
             $insertSQL = $conn->prepare($sql);
             $insertSQL->bindParam( ':name', $name);
@@ -36,7 +37,7 @@ if(isset($_POST['submit'])){
             $insertSQL->bindParam( ':username', $username);
             $insertSQL->bindParam( ':diagnosis', $diagnosis);
             $insertSQL->bindParam( ':password', $password);
-
+            $insertSQL->bindParam( ':treatment', $treatment);
             $insertSQL->execute();
 
             echo "User added successfuly!";

@@ -6,10 +6,10 @@ if(empty($_SESSION['username'])){
    header("Location: login.php");
 }
 
-$sql = "SELECT * FROM doctors";
+$sql = "SELECT * FROM appointments";
 $prep = $conn->prepare($sql);
 $prep->execute();
-$users = $prep->fetchAll();
+$appointments = $prep->fetchAll();
 ?>
 
 
@@ -67,33 +67,14 @@ $users = $prep->fetchAll();
 <td class="day">Sunday</td>
 <?php foreach ($appointments as $appointment): ?>
 <td class="active">
-<h4><?php echo ($appointment['id']); ?></h4>
-<p><?php echo ($appointment['name']); ?></p>
+<h4><?php echo ($appointment['name']); ?></h4>
+<p><?php echo ($appointment['email']); ?></p>
 <div class="hover">
-<h4><?php echo ($appointment['email']); ?></h4>
-<p><?php echo ($appointment['number']); ?></p>
+<h4><?php echo ($appointment['date']); ?></h4>
+<p><?php echo ($appointment['time']); ?></p>
 <span>Wayne Ponce</span>
 <?php endforeach; ?>
 
-</div>
-</td>
-<td></td>
-<td class="active">
-<h4>Yoga</h4>
-<p>03 pm - 04 pm</p>
-<div class="hover">
-<h4>Yoga</h4>
-<p>03 pm - 04 pm</p>
-<span>Francisco Watt</span>
-</div>
-</td>
-<td class="active">
-<h4>Boxing</h4>
-<p>05 pm - 06 pm</p>
-<div class="hover">
-<h4>Boxing</h4>
-<p>05 pm - 046am</p>
-<span>Charles King</span>
 </div>
 </td>
 <td></td>
