@@ -60,7 +60,7 @@
                             <a href="dashboard.php" class="nav-link active text-dark"><i class="fa-solid fa-house"></i> Dashboard</a>
                         </li>
                         <li class="nav-item">
-                            <a href="doctorDashboard.php" class="nav-link active text-dark"><i class="fa-solid fa-shop"></i> Doctors</a>
+                            <a href="doctorDashboard.php" class="nav-link active text-dark"><i class="fa-solid fa-shop"></i> Appointments </a>
                         </li>
                         <li class="nav-item">
                             <a href="patientDashboard.php" class="nav-link active text-dark"><i class="fa-solid fa-shop"></i> Patients</a>
