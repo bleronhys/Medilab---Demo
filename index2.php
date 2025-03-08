@@ -391,7 +391,7 @@ if (isset($_SESSION['username'])) {
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <form action="appointments.php" method="POST" role="form" class="php-email-form">
+        <form action="appointments.php" method="POST" role="form">
           <div class="row">
             <div class="col-md-4 form-group">
               <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required="">
@@ -406,6 +406,11 @@ if (isset($_SESSION['username'])) {
           <div class="row">
             <div class="col-md-12 form-group mt-3">
               <input type="date" name="date" class="form-control datepicker" id="date" placeholder="Appointment Date" required="">
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12 form-group mt-3">
+              <input type="time" name="time" class="form-control timepicker" id="time" placeholder="Appointment Time" required="">
             </div>
           </div>
 
