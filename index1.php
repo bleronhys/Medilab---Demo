@@ -266,7 +266,7 @@ if (isset($_SESSION['username'])) {
             <i class="fas fa-flask"></i>
             <div class="stats-item">
               <span data-purecounter-start="0" data-purecounter-end="12" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Research Labs</p>
+              <p>appointments</p>
             </div>
           </div><!-- End Stats Item -->
 
