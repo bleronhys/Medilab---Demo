@@ -242,7 +242,7 @@ if (isset($_SESSION['username'])) {
     <!-- Stats Section -->
     <section id="stats" class="stats section light-background">
 
-      <div class="contasiner" data-aos="fade-up" data-aos-delay="100">
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
 
         <div class="row gy-4">
 
