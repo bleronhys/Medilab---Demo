@@ -24,7 +24,7 @@
             $insertSQL->bindParam(':time', $time);
 
             if ($insertSQL->execute()) {
-                echo "<script>alert('Values added successfully!'); window.location.href='dashboard.php';</script>";
+                echo "<script>alert('Values added successfully!'); window.location.href='index2.php';</script>";
             } else {
                 echo "<script>alert('Error adding values. Please try again.'); window.history.back();</script>";
             }

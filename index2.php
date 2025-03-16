@@ -53,7 +53,6 @@ if (isset($_SESSION['username'])) {
 
   <!-- Main CSS File -->
   <link href="assets/css/main.css" rel="stylesheet">
-
   <!-- =======================================================
   * Template Name: Medilab
   * Template URL: https://bootstrapmade.com/medilab-free-medical-bootstrap-theme/
@@ -68,6 +67,16 @@ if (isset($_SESSION['username'])) {
     #logout:hover{
       color: #1977CC;
     }
+    #appointmentBtn{
+    border: none;
+    border-radius: 20px;
+    background-color: #1977CC;
+    color: white; 
+    transition: all 0.3s ease-in-out;   
+  }
+  #appointmentBtn:hover{
+    opacity:0.8;
+  }
   </style>
 </head>
 
@@ -412,10 +421,9 @@ if (isset($_SESSION['username'])) {
             <textarea class="form-control" name="message" rows="5" placeholder="Message (Optional)"></textarea>
           </div>
           <div class="mt-3">
-            <div class="loading">Loading</div>
+            <div class="loading"></div>
             <div class="error-message"></div>
-            <div class="sent-message">Your appointment request has been sent successfully. Thank you!</div>
-            <div class="text-center"><button name="submit" type="submit">Make an Appointment</button></div>
+            <div class="text-center"><button class="py-2 px-3" name="submit" type="submit" id="appointmentBtn">Make an Appointment</button></div>
           </div>
         </form>
 
