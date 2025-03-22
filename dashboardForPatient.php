@@ -3,7 +3,6 @@ include_once("config.php");
 
 
 
-include("dashboardHeader2.php");
 ?>
 
 <!DOCTYPE html>
@@ -17,7 +16,7 @@ include("dashboardHeader2.php");
 
 </head>
 <body>
-
+    <?php include("dashboardHeader2.php"); ?>
 
     <!-- Bootstrap JS and dependencies -->
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>

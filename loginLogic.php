@@ -21,7 +21,8 @@ if(isset($_POST['submit'])){
             $data = $selectSQL->fetch();
             if(password_verify($password, $data['password'])){
                 $_SESSION['username'] = $data['username'];
-                header("Location: index1.php");
+                $_SESSION['id'] = $data['id'];
+                header("Location: dashboard.php");
             }
             else{
                 echo "Password incorrect!";

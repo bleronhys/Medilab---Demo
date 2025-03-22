@@ -50,25 +50,11 @@
     <title>Document</title>
 </head>
 <body>
-<?php include('dashboardHeader.php'); ?>
+<?php include('dashboardHeader2.php'); ?>
     <div class="container-fluid">
         <div class="row mt-4 pt-4">
-            <div class="col-2 bg-light sidebar">
-                <nav class="sidebar-sticky">
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                            <a href="dashboard.php" class="nav-link active text-dark"><i class="fa-solid fa-house"></i> Dashboard</a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="doctorDashboard.php" class="nav-link active text-dark"><i class="fa-solid fa-shop"></i> Appointments </a>
-                        </li>
-                        <li class="nav-item">
-                            <a href="patientDashboard.php" class="nav-link active text-dark"><i class="fa-solid fa-shop"></i> Patients</a>
-                        </li>
-                    </ul>
-                </nav>
-            </div>
-            <main role="main" class="col-10 ml-sm-auto px-4">
+        <?php include_once("sidebar.php"); ?>
+            <main role="main" class="col-10 ml-sm-auto px-4 mt-4">
                 <h1 class="h2">Appointments</h1>
                 <div class="container">
                     <div class="row">

@@ -10,15 +10,15 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <style>
         .profile-img {
-            width: 40px;
-            height: 40px;
+            width: 30px;
+            height: 30px;
             border-radius: 50%;
             object-fit: cover;
         }
     </style>
 </head>
   <body>
-  <nav class="navbar navbar-expand-lg navbar-dark fixed-top bg-dark fixed-md-nowrap shadow">
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top bg-dark fixed-md-nowrap shadow mb-5">
     <div class="container-fluid">
     <a class="navbar-brand col-sm-3 col-md-2 mr-0" href="#">
           Welcome, 

@@ -12,28 +12,14 @@ $prep->execute();
 $users = $prep->fetchAll();
 
 
-include("dashboardHeader.php");
+include("dashboardHeader2.php");
 ?>
 
 <div class="container-fluid">
       <div class="row mt-4 pt-4">
-         <div class="col-2 bg-light sidebar">
-            <nav class="sidebar-sticky">
-               <ul class="nav flex-column">
-               <li class="nav-item">
-                     <a href="dashboard.php" class="nav-link active text-dark"><i class="fa-solid fa-house"></i> Dashboard</a>
-                  </li>
-                  <li class="nav-item">
-                     <a href="doctorDashboard.php" class="nav-link active text-dark"><i class="fa-solid fa-shop"></i> Appointments </a>
-                  </li>
-                  <li class="nav-item">
-                     <a href="patientDashboard.php" class="nav-link active text-dark"><i class="fa-solid fa-shop"></i> Patients</a>
-                  </li>
-               </ul>
-            </div>
-         </nav>
+      <?php include_once("sidebar.php"); ?>
 
-         <main role="main" class="col-10 ml-sm-auto px-4">
+         <main role="main" class="col-10 ml-sm-auto px-4 mt-4">
             <h1 class="h2">Patients</h1>
             <a href="addPatient.php" class="btn btn-primary my-3">
                <i class="fa-solid fa-plus"></i>Add Patient
@@ -46,6 +32,7 @@ include("dashboardHeader.php");
                      <th>LastName</th>
                      <th>Username</th>
                      <th>Diagnosis</th>
+                     <th>Actions</th>
                      <!-- <th>Action</th> -->
                   </tr>
                </thead>
@@ -57,11 +44,11 @@ include("dashboardHeader.php");
                         <td><?php echo $user['lastname'];?></td>
                         <td><?php echo $user['username'];?></td>
                         <td><?php echo $user['diagnosis'];?></td>
-                        <!-- <td><?php echo "
-                        <a class='btn btn-danger' href='delete.php?id=$user[id]'> Delete </a> 
-                        <a class='btn btn-primary' href='edit.php?id=$user[id]'> Edit </a>"
+                         <td><?php echo "
+                        <a class='btn btn-primary' href='addvisits.php?id=$user[id]'> Add visit </a> 
+                        <a class='btn btn-primary' href='visits.php?id=$user[id]'> visits </a>"
                         ?>
-                        </td> -->
+                        </td>
                      </tr>
                      <?php } ?>
                </tbody>

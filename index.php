@@ -1,12 +1,12 @@
 <?php
               if (isset($_POST['redirect'])) {
-              header("Location: login.php");
+              header("Location: register.php");
               exit();
 }
 ?>
 <?php
               if (isset($_POST['redirect1'])) {
-              header("Location: register.php");
+              header("Location: login.php");
               exit();
 }
 ?>
@@ -90,9 +90,12 @@
           </ul>
           <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
         </nav>
-  
+
         <form method="post">
-          <button type="submit" class="cta-btn d-sm-block border " name="redirect">Log In</button>
+          <button type="submit" class="cta-btn d-sm-block border " name="redirect">Sign Up</button>
+      </form>
+      <form method="post">
+          <button type="submit" class="d-sm-block bg-transparent border-0 mx-lg-3" name="redirect1"><i class="fa-solid fa-user fa-lg"></i></button>
       </form>
       
         <!-- <a class="cta-btn d-sm-block" href="register.php" target="_blank">Make an Appointment</a> -->
@@ -125,11 +128,8 @@
                 Asperiores dolores sed et. Tenetur quia eos. Autem tempore quibusdam vel necessitatibus optio ad corporis.
               </p>
               <div class="text-center">
-              <form method="post">
-                <button type="submit" class="cta-btn d-sm-block border more-btn" name="redirect1">Sign Up as a patient</button>
-             </form>
-    
-                <!-- <a href="#about" class="more-btn"> <i class="bi bi-chevron-right"></i></a> -->
+                <!-- <button type="submit" class="cta-btn d-sm-block border more-btn">Learn More</button> -->
+                <a href="#about" class="more-btn">Learn More<i class="bi bi-chevron-right"></i></a>
               </div>
             </div>
           </div><!-- End Why Box -->

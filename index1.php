@@ -1,5 +1,7 @@
 <?php
-session_start();
+
+
+include_once("config.php");
 
 if (isset($_SESSION['username'])) {
     echo "";
@@ -7,6 +9,28 @@ if (isset($_SESSION['username'])) {
     header("Location: login.php");
     echo "You are not logged in.";
 }
+
+$sql = "SELECT COUNT(*) as doctor_count FROM doctors";
+$selectDoctorsCount = $conn->prepare($sql);
+$selectDoctorsCount->execute();
+$doctor_count_data = $selectDoctorsCount->fetch();
+
+$sql = "SELECT COUNT(*) as patients_count FROM patients";
+$selectPatientsCount = $conn->prepare($sql);
+$selectPatientsCount->execute();
+$patients_count_data = $selectPatientsCount->fetch();
+
+$sql = "SELECT COUNT(*) as appointments_count FROM appointments";
+$selectAppointmentsCount = $conn->prepare($sql);
+$selectAppointmentsCount->execute();
+$appointments_count_data = $selectAppointmentsCount->fetch();
+
+$sql = "SELECT COUNT(*) AS patient_visit_count FROM visits WHERE patient_id = :id";
+$selectVisitsCount = $conn->prepare($sql);
+$selectVisitsCount->bindParam(":id", $_SESSION['id']);
+$selectVisitsCount->execute();
+$visits_count_data = $selectVisitsCount->fetch();
+
 ?>
 
 
@@ -67,11 +91,23 @@ if (isset($_SESSION['username'])) {
   ======================================================== -->
   <style>
     #logout{
+      background-color:rgb(44, 146, 235);
       transition: all 0.3s ease-in-out;
     }
     #logout:hover{
-      color: #1977CC;
+      background-color: #1977CC;
+      
     }
+    #appointmentBtn{
+    border: none;
+    border-radius: 20px;
+    background-color: #1977CC;
+    color: white; 
+    transition: all 0.3s ease-in-out;   
+  }
+  #appointmentBtn:hover{
+    opacity:0.8;
+  }
   </style>
 </head>
 
@@ -86,9 +122,10 @@ if (isset($_SESSION['username'])) {
           <i class="bi bi-phone d-flex align-items-center ms-4"><span>+1 5589 55488 55</span></i>
         </div>
         <div class="social-links d-none d-md-flex align-items-center">
-        <a class="navbar-brand col-sm-3 col-md-2 mr-0 text-white" href="#">
-          Welcome, 
-          <i><?php echo $_SESSION['username']; ?></i>
+        <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="facebook"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="instagram"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="linkedin"><i class="bi bi-linkedin"></i></a>
          </a>
         </div>
       </div>
@@ -111,15 +148,15 @@ if (isset($_SESSION['username'])) {
             <li><a href="#departments">Departments</a></li>
             <li><a href="#doctors">Doctors</a></li>
             <li><a href="#contact">Contact</a></li>
+            <?php if($visits_count_data['patient_visit_count'] > 0){ ?>
+              <li><a href="visits.php?id=<?php echo $_SESSION['id']; ?>">Visits History</a></li>
+            <?php } ?>
           </ul>
           <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
         </nav>
   
-        <form method="post">
-          <button type="submit" class="cta-btn d-sm-block border " name="redirect1">Dashboard</button>
-        </form>
         <form action="logout.php" method="post">
-          <button type="submit" class="mx-4 d-sm-block border-0 bg-transparent" id="logout" name="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+          <button type="submit" class="mx-4 d-sm-block border rounded-5 px-3 py-1 text-white" id="logout" name="logout">Log out</button>
         </form>
         <!-- <a class="cta-btn d-sm-block" href="register.php" target="_blank">Make an Appointment</a> -->
       </div>
@@ -138,7 +175,7 @@ if (isset($_SESSION['username'])) {
       <div class="container position-relative">
 
         <div class="welcome position-relative" data-aos="fade-down" data-aos-delay="100">
-          <h2>WELCOME TO MEDILAB</h2>
+          <h2>WELCOME <?php echo $_SESSION['username']; ?></h2>
           <p>We are team of talented designers making websites with Bootstrap</p>
         </div><!-- End Welcome -->
 
@@ -150,7 +187,10 @@ if (isset($_SESSION['username'])) {
                 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit
                 Asperiores dolores sed et. Tenetur quia eos. Autem tempore quibusdam vel necessitatibus optio ad corporis.
               </p>
-              
+              <div class="text-center">
+                <!-- <button type="submit" class="cta-btn d-sm-block border more-btn">Learn More</button> -->
+                <a href="#about" class="more-btn">Learn More<i class="bi bi-chevron-right"></i></a>
+              </div>
             </div>
           </div><!-- End Why Box -->
 
@@ -249,7 +289,7 @@ if (isset($_SESSION['username'])) {
           <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center">
             <i class="fa-solid fa-user-doctor"></i>
             <div class="stats-item">
-              <span data-purecounter-start="0" data-purecounter-end="85" data-purecounter-duration="1" class="purecounter"></span>
+              <span data-purecounter-start="0" data-purecounter-end="<?php echo $doctor_count_data['doctor_count']; ?>" data-purecounter-duration="1" class="purecounter"></span>
               <p>Doctors</p>
             </div>
           </div><!-- End Stats Item -->
@@ -257,16 +297,16 @@ if (isset($_SESSION['username'])) {
           <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center">
             <i class="fa-regular fa-hospital"></i>
             <div class="stats-item">
-              <span data-purecounter-start="0" data-purecounter-end="18" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Departments</p>
+              <span data-purecounter-start="0" data-purecounter-end="<?php echo $patients_count_data['patients_count']; ?>" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Patients</p>
             </div>
           </div><!-- End Stats Item -->
 
           <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center">
-            <i class="fas fa-flask"></i>
+          <i class="fa-solid fa-calendar-check"></i>
             <div class="stats-item">
-              <span data-purecounter-start="0" data-purecounter-end="12" data-purecounter-duration="1" class="purecounter"></span>
-              <p>appointments</p>
+              <span data-purecounter-start="0" data-purecounter-end="<?php echo $appointments_count_data['appointments_count']; ?>" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Appointments</p>
             </div>
           </div><!-- End Stats Item -->
 
@@ -377,12 +417,11 @@ if (isset($_SESSION['username'])) {
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Appointment</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <form action="forms/appointment.php" method="post" role="form" class="php-email-form">
+      <form action="appointments.php" method="POST" role="form">
           <div class="row">
             <div class="col-md-4 form-group">
               <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required="">
@@ -391,28 +430,17 @@ if (isset($_SESSION['username'])) {
               <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required="">
             </div>
             <div class="col-md-4 form-group mt-3 mt-md-0">
-              <input type="tel" class="form-control" name="phone" id="phone" placeholder="Your Phone" required="">
+              <input type="tel" class="form-control" name="number" id="phone" placeholder="Your Phone" required="">
             </div>
           </div>
           <div class="row">
-            <div class="col-md-4 form-group mt-3">
-              <input type="datetime-local" name="date" class="form-control datepicker" id="date" placeholder="Appointment Date" required="">
+            <div class="col-md-12 form-group mt-3">
+              <input type="date" name="date" class="form-control datepicker" id="date" placeholder="Appointment Date" required="">
             </div>
-            <div class="col-md-4 form-group mt-3">
-              <select name="department" id="department" class="form-select" required="">
-                <option value="">Select Department</option>
-                <option value="Department 1">Department 1</option>
-                <option value="Department 2">Department 2</option>
-                <option value="Department 3">Department 3</option>
-              </select>
-            </div>
-            <div class="col-md-4 form-group mt-3">
-              <select name="doctor" id="doctor" class="form-select" required="">
-                <option value="">Select Doctor</option>
-                <option value="Doctor 1">Doctor 1</option>
-                <option value="Doctor 2">Doctor 2</option>
-                <option value="Doctor 3">Doctor 3</option>
-              </select>
+          </div>
+          <div class="row">
+            <div class="col-md-12 form-group mt-3">
+              <input type="time" name="time" class="form-control timepicker" id="time" placeholder="Appointment Time" required="">
             </div>
           </div>
 
@@ -420,12 +448,12 @@ if (isset($_SESSION['username'])) {
             <textarea class="form-control" name="message" rows="5" placeholder="Message (Optional)"></textarea>
           </div>
           <div class="mt-3">
-            <div class="loading">Loading</div>
+            <div class="loading"></div>
             <div class="error-message"></div>
-            <div class="sent-message">Your appointment request has been sent successfully. Thank you!</div>
-            <div class="text-center"><button type="submit">Make an Appointment</button></div>
+            <div class="text-center"><button class="py-2 px-3" name="submit" type="submit" id="appointmentBtn">Make an Appointment</button></div>
           </div>
         </form>
+
 
       </div>
 

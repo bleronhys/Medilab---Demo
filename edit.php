@@ -16,7 +16,7 @@
     $user = $prep->fetch();
 ?>
 
-<?php include('dashboardHeader.php');?>
+<?php include('dashboardHeader2.php');?>
 
 <div class="container-fluid">
     <div class="row mt-4 pt-4">
