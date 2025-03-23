@@ -1,4 +1,32 @@
 <?php
+
+
+include_once("config.php");
+
+
+$sql = "SELECT COUNT(*) as doctor_count FROM doctors";
+$selectDoctorsCount = $conn->prepare($sql);
+$selectDoctorsCount->execute();
+$doctor_count_data = $selectDoctorsCount->fetch();
+
+$sql = "SELECT COUNT(*) as patients_count FROM patients";
+$selectPatientsCount = $conn->prepare($sql);
+$selectPatientsCount->execute();
+$patients_count_data = $selectPatientsCount->fetch();
+
+$sql = "SELECT COUNT(*) as appointments_count FROM appointments";
+$selectAppointmentsCount = $conn->prepare($sql);
+$selectAppointmentsCount->execute();
+$appointments_count_data = $selectAppointmentsCount->fetch();
+
+$sql = "SELECT COUNT(*) AS patient_visit_count FROM visits WHERE patient_id = :id";
+$selectVisitsCount = $conn->prepare($sql);
+$selectVisitsCount->bindParam(":id", $_SESSION['id']);
+$selectVisitsCount->execute();
+$visits_count_data = $selectVisitsCount->fetch();
+
+?>
+<?php
               if (isset($_POST['redirect'])) {
               header("Location: register.php");
               exit();
@@ -49,6 +77,19 @@
   * Author: BootstrapMade.com
   * License: https://bootstrapmade.com/license/
   ======================================================== -->
+  <style>
+        
+    #appointmentBtn{
+    border: none;
+    border-radius: 20px;
+    background-color: #1977CC;
+    color: white; 
+    transition: all 0.3s ease-in-out;   
+  }
+  #appointmentBtn:hover{
+    opacity:0.8;
+  }
+  </style>
 </head>
 
 <body class="index-page">
@@ -226,38 +267,31 @@
 
         <div class="row gy-4">
 
-          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
+          <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center">
             <i class="fa-solid fa-user-doctor"></i>
             <div class="stats-item">
-              <span data-purecounter-start="0" data-purecounter-end="85" data-purecounter-duration="1" class="purecounter"></span>
+              <span data-purecounter-start="0" data-purecounter-end="<?php echo $doctor_count_data['doctor_count']; ?>" data-purecounter-duration="1" class="purecounter"></span>
               <p>Doctors</p>
             </div>
           </div><!-- End Stats Item -->
 
-          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
+          <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center">
             <i class="fa-regular fa-hospital"></i>
             <div class="stats-item">
-              <span data-purecounter-start="0" data-purecounter-end="18" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Departments</p>
+              <span data-purecounter-start="0" data-purecounter-end="<?php echo $patients_count_data['patients_count']; ?>" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Patients</p>
             </div>
           </div><!-- End Stats Item -->
 
-          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
-            <i class="fas fa-flask"></i>
+          <div class="col-lg-4 col-md-6 d-flex flex-column align-items-center">
+          <i class="fa-solid fa-calendar-check"></i>
             <div class="stats-item">
-              <span data-purecounter-start="0" data-purecounter-end="12" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Research Labs</p>
+              <span data-purecounter-start="0" data-purecounter-end="<?php echo $appointments_count_data['appointments_count']; ?>" data-purecounter-duration="1" class="purecounter"></span>
+              <p>Appointments</p>
             </div>
           </div><!-- End Stats Item -->
 
-          <div class="col-lg-3 col-md-6 d-flex flex-column align-items-center">
-            <i class="fas fa-award"></i>
-            <div class="stats-item">
-              <span data-purecounter-start="0" data-purecounter-end="150" data-purecounter-duration="1" class="purecounter"></span>
-              <p>Awards</p>
-            </div>
-          </div><!-- End Stats Item -->
-
+     
         </div>
 
       </div>
@@ -358,65 +392,53 @@
 
     </section><!-- /Services Section -->
 
-    <!-- Appointment Section -->
-    <section id="appointment" class="appointment section">
+   <!-- Appointment Section -->
+   <section id="appointment" class="appointment section">
 
-      <!-- Section Title -->
-      <div class="container section-title" data-aos="fade-up">
-        <h2>Appointment</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
-      </div><!-- End Section Title -->
+<!-- Section Title -->
+<div class="container section-title" data-aos="fade-up">
+  <h2>Appointment</h2>
+</div><!-- End Section Title -->
 
-      <div class="container" data-aos="fade-up" data-aos-delay="100">
+<div class="container" data-aos="fade-up" data-aos-delay="100">
 
-        <form action="forms/appointment.php" method="post" role="form" class="php-email-form">
-          <div class="row">
-            <div class="col-md-4 form-group">
-              <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required="">
-            </div>
-            <div class="col-md-4 form-group mt-3 mt-md-0">
-              <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required="">
-            </div>
-            <div class="col-md-4 form-group mt-3 mt-md-0">
-              <input type="tel" class="form-control" name="phone" id="phone" placeholder="Your Phone" required="">
-            </div>
-          </div>
-          <div class="row">
-            <div class="col-md-4 form-group mt-3">
-              <input type="datetime-local" name="date" class="form-control datepicker" id="date" placeholder="Appointment Date" required="">
-            </div>
-            <div class="col-md-4 form-group mt-3">
-              <select name="department" id="department" class="form-select" required="">
-                <option value="">Select Department</option>
-                <option value="Department 1">Department 1</option>
-                <option value="Department 2">Department 2</option>
-                <option value="Department 3">Department 3</option>
-              </select>
-            </div>
-            <div class="col-md-4 form-group mt-3">
-              <select name="doctor" id="doctor" class="form-select" required="">
-                <option value="">Select Doctor</option>
-                <option value="Doctor 1">Doctor 1</option>
-                <option value="Doctor 2">Doctor 2</option>
-                <option value="Doctor 3">Doctor 3</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-group mt-3">
-            <textarea class="form-control" name="message" rows="5" placeholder="Message (Optional)"></textarea>
-          </div>
-          <div class="mt-3">
-            <div class="loading">Loading</div>
-            <div class="error-message"></div>
-            <div class="sent-message">Your appointment request has been sent successfully. Thank you!</div>
-            <div class="text-center"><button type="submit">Make an Appointment</button></div>
-          </div>
-        </form>
-
+<form action="appointments.php" method="POST" role="form">
+    <div class="row">
+      <div class="col-md-4 form-group">
+        <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required="">
       </div>
+      <div class="col-md-4 form-group mt-3 mt-md-0">
+        <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required="">
+      </div>
+      <div class="col-md-4 form-group mt-3 mt-md-0">
+        <input type="tel" class="form-control" name="number" id="phone" placeholder="Your Phone" required="">
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 form-group mt-3">
+        <input type="date" name="date" class="form-control datepicker" id="date" placeholder="Appointment Date" required="">
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-md-12 form-group mt-3">
+        <input type="time" name="time" class="form-control timepicker" id="time" placeholder="Appointment Time" required="">
+      </div>
+    </div>
 
-    </section><!-- /Appointment Section -->
+    <div class="form-group mt-3">
+      <textarea class="form-control" name="message" rows="5" placeholder="Message (Optional)"></textarea>
+    </div>
+    <div class="mt-3">
+      <div class="loading"></div>
+      <div class="error-message"></div>
+      <div class="text-center"><button class="py-2 px-3" name="submit" type="submit" id="appointmentBtn">Make an Appointment</button></div>
+    </div>
+  </form>
+
+
+</div>
+
+</section><!-- /Appointment Section -->
 
     <!-- Departments Section -->
     <section id="departments" class="departments section">
