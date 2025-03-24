@@ -54,11 +54,11 @@
     <div class="container-fluid">
         <div class="row mt-4 pt-4">
         <?php include_once("sidebar.php"); ?>
-            <main role="main" class="col-10 ml-sm-auto px-4 mt-4">
+            <main role="main" class="col-12 col-md-10 ml-sm-auto px-4 mt-4">
                 <h1 class="h2">Appointments</h1>
                 <div class="container">
                     <div class="row">
-                        <div class="col-md-12">
+                        <div class="col-12">
                             <div class="schedule-table">
                                 <table class="table bg-white">
                                     <thead></thead>

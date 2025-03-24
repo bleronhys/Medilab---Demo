@@ -20,47 +20,203 @@ $prep->bindParam(":id", $id);
 $prep->execute();
 $visits = $prep->fetchAll();
 
-echo json_encode($visits);
+// echo json_encode($visits);
 
 
-include("dashboardHeader2.php");
 ?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Document</title>
+   <style>
 
+.rwd-table {
+  margin: auto;
+  min-width: 300px;
+  max-width: 100%;
+  border-collapse: collapse;
+}
+
+.rwd-table tr:first-child {
+  border-top: none;
+  background: #428bca;
+  color: #fff;
+}
+
+.rwd-table tr {
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+  background-color: #f5f9fc;
+}
+
+.rwd-table tr:nth-child(odd):not(:first-child) {
+  background-color: #ebf3f9;
+}
+
+.rwd-table th {
+  display: none;
+}
+
+.rwd-table td {
+  display: block;
+}
+
+.rwd-table td:first-child {
+  margin-top: .5em;
+}
+
+.rwd-table td:last-child {
+  margin-bottom: .5em;
+}
+
+.rwd-table td:before {
+  content: attr(data-th) ": ";
+  font-weight: bold;
+  width: 120px;
+  display: inline-block;
+  color: #000;
+}
+
+.rwd-table th,
+.rwd-table td {
+  text-align: left;
+}
+
+.rwd-table {
+  color: #333;
+  border-radius: .4em;
+  overflow: hidden;
+}
+
+.rwd-table tr {
+  border-color: #bfbfbf;
+}
+
+.rwd-table th,
+.rwd-table td {
+  padding: .5em 1em;
+}
+@media screen and (max-width: 601px) {
+  .rwd-table tr:nth-child(2) {
+    border-top: none;
+  }
+}
+@media screen and (min-width: 600px) {
+  .rwd-table tr:hover:not(:first-child) {
+    background-color: #d8e7f3;
+  }
+  .rwd-table td:before {
+    display: none;
+  }
+  .rwd-table th,
+  .rwd-table td {
+    display: table-cell;
+    padding: .25em .5em;
+  }
+  .rwd-table th:first-child,
+  .rwd-table td:first-child {
+    padding-left: 0;
+  }
+  .rwd-table th:last-child,
+  .rwd-table td:last-child {
+    padding-right: 0;
+  }
+  .rwd-table th,
+  .rwd-table td {
+    padding: 1em !important;
+  }
+}
+
+
+/* THE END OF THE IMPORTANT STUFF */
+
+/* Basic Styling */
+
+
+
+@-webkit-keyframes leftRight {
+  0%    { -webkit-transform: translateX(0)}
+  25%   { -webkit-transform: translateX(-10px)}
+  75%   { -webkit-transform: translateX(10px)}
+  100%  { -webkit-transform: translateX(0)}
+}
+@keyframes leftRight {
+  0%    { transform: translateX(0)}
+  25%   { transform: translateX(-10px)}
+  75%   { transform: translateX(10px)}
+  100%  { transform: translateX(0)}
+}
+
+/*
+    Don't look at this last part. It's unnecessary. I was just playing with pixel gradients... Don't judge.
+*/
+/*
+@media screen and (max-width: 601px) {
+  .rwd-table tr {
+    background-image: -webkit-linear-gradient(left, #428bca 137px, #f5f9fc 1px, #f5f9fc 100%);
+    background-image: -moz-linear-gradient(left, #428bca 137px, #f5f9fc 1px, #f5f9fc 100%);
+    background-image: -o-linear-gradient(left, #428bca 137px, #f5f9fc 1px, #f5f9fc 100%);
+    background-image: -ms-linear-gradient(left, #428bca 137px, #f5f9fc 1px, #f5f9fc 100%);
+    background-image: linear-gradient(left, #428bca 137px, #f5f9fc 1px, #f5f9fc 100%);
+  }
+  .rwd-table tr:nth-child(odd) {
+    background-image: -webkit-linear-gradient(left, #428bca 137px, #ebf3f9 1px, #ebf3f9 100%);
+    background-image: -moz-linear-gradient(left, #428bca 137px, #ebf3f9 1px, #ebf3f9 100%);
+    background-image: -o-linear-gradient(left, #428bca 137px, #ebf3f9 1px, #ebf3f9 100%);
+    background-image: -ms-linear-gradient(left, #428bca 137px, #ebf3f9 1px, #ebf3f9 100%);
+    background-image: linear-gradient(left, #428bca 137px, #ebf3f9 1px, #ebf3f9 100%);
+  }
+}*/
+   </style>
+</head>
+<body>
+<?php include_once("dashboardHeader2.php"); ?>  
 <div class="container-fluid">
-      <div class="row">
+      <div class="row"> 
       <?php include_once("sidebar.php"); ?>
       
-         <main role="main" class="col-10 ml-sm-auto px-4 mt-4">
+         <main role="main" class="col-12 col-md-10 ml-sm-auto px-4 mt-5">
             <h1 class="h2">Visits for <?php echo $patient['fullname']?></h1>
-            <table class="table">
-               <thead class="table-light">
-                  <tr>
-                     <th>Name</th>
-                     <th>LastName</th>
-                     <th>Anamnesis</th>
-                     <th>Diagnosis</th>
-                     <th>Treatment</th>
-                     <th>Visit Date</th>
-                     <!-- <th>Action</th> -->
-                  </tr>
-               </thead>
-               <tbody>
-                  <?php foreach($visits as $visit){ ?>
-                     <tr>
-                        <td><?php echo $visit['name'];?></td>
-                        <td><?php echo $visit['lastname'];?></td>
-                        <td><?php echo $visit['anamnesis'];?></td>
-                        <td><?php echo $visit['diagnosis'];?></td>
-                        <td><?php echo $visit['treatment'];?></td>
-                        <td><?php echo $visit['visitdate'];?></td>
-                     </tr>
-                     <?php } ?>
-               </tbody>
-            </table>
-         </main>
-
-
+  <table class="rwd-table">
+  <tbody>
+      <tr>
+      <th>Name</th>
+      <th>LastName</th>
+      <th>Anamnesis</th>
+      <th>Diagnosis</th>
+      <th>Treatment</th>
+      <th>Visit Date</th>             
+      </tr>
+      <?php foreach($visits as $visit){ ?>
+      <tr>
+        <td data-th="Name">
+        <?php echo $visit['name'];?>
+        </td>
+        <td data-th="Last Name">
+        <?php echo $visit['lastname'];?>
+        </td>
+        <td data-th="Anamnesis">
+        <?php echo $visit['anamnesis'];?>
+        </td>
+        <td data-th="Diagnosis">
+        <?php echo $visit['diagnosis'];?>
+        </td>
+        <td data-th="Treatment">
+        <?php echo $visit['treatment'];?>
+        </td>
+        <td data-th="V  isitdate">
+        <?php echo $visit['visitdate'];?>
+        </td>
+         </tr>
+         <?php } ?>
+         </tbody>
+      </table>
       </div>
-    </div>
+   </main>
+</div>
+
+    
 
 <?php include("footer.php")?>

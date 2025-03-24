@@ -19,7 +19,7 @@ include("dashboardHeader2.php");
       <div class="row mt-4 pt-4">
       <?php include_once("sidebar.php"); ?>
 
-         <main role="main" class="col-10 ml-sm-auto px-4 mt-4">
+         <main role="main" class="col-12 col-md-10 ml-sm-auto px-4 mt-4">
             <h1 class="h2">Patients</h1>
             <a href="addPatient.php" class="btn btn-primary my-3">
                <i class="fa-solid fa-plus"></i>Add Patient
