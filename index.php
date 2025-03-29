@@ -136,7 +136,7 @@ $visits_count_data = $selectVisitsCount->fetch();
           <button type="submit" class="cta-btn d-sm-block border " name="redirect">Sign Up</button>
       </form>
       <form method="post">
-          <button type="submit" class="d-sm-block bg-transparent border-0 mx-lg-3" name="redirect1"><i class="fa-solid fa-user fa-lg"></i></button>
+          <button type="submit" class="d-sm-block bg-transparent border-0 mx-2 mx-lg-3" name="redirect1"><i class="fa-solid fa-user fa-lg"></i></button>
       </form>
       
         <!-- <a class="cta-btn d-sm-block" href="register.php" target="_blank">Make an Appointment</a> -->
@@ -402,7 +402,7 @@ $visits_count_data = $selectVisitsCount->fetch();
 
 <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-<form action="appointments.php" method="POST" role="form">
+<form action="" method="POST" role="form">
     <div class="row">
       <div class="col-md-4 form-group">
         <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required="">
@@ -987,10 +987,6 @@ $visits_count_data = $selectVisitsCount->fetch();
 
                 <div class="col-md-6 ">
                   <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
-                </div>
-
-                <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
                 </div>
 
                 <div class="col-md-12">

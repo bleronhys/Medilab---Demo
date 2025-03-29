@@ -48,7 +48,7 @@ body {
 /* Forms (Login & Signup) */
 #loginform, #signupform {
     position: absolute;
-    width: 90%;
+    width: 25%;
     max-width: 350px;
     top: 50%;
     left: 50%;
@@ -92,6 +92,7 @@ body {
     border-radius: 5px;
     margin-top: 30px;
     cursor: pointer;
+    transition:all 0.3s ease-in-out;
 }
 
 #loginform button:hover, #signupform button:hover {
@@ -146,64 +147,89 @@ body {
 /* Responsive Design */
 @media screen and (max-width: 768px) {
     #box {
-        display: none;  /* Hide background box on mobile */
-    }
-    #main {
-        width: 90%;
+        width: 100%;
         height: auto;
         padding: 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    #main {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        padding: 20px;
+        position: static; /* Remove absolute positioning */
+        transform: none; /* Reset transform */
     }
 
     #loginform, #signupform {
         width: 100%;
-        height:100%;
+        max-width: 100%;
+        padding: 15px;
+        position: static;
+        transform: none;
     }
 
     #loginform input, #signupform input {
-       
-    height: 100%;
-    width: 100%;
-    max-width: 300px;
-    border: none;
-    outline: none;
-    border-bottom: 1px solid black;
-    margin: 5px 0;
-
+        width: 100%;
+        max-width: 100%;
+        height: 40px;
+        border: 1px solid black;
+        margin: 5px 0;
+        padding: 10px;
     }
 
     #login_btn, #signup_btn {
-        width: 100px;
+        width: 120px;
         font-size: 14px;
-        bottom: -40px;
-    }
-
-    #signup_btn {
-        left: 10%;
-    }
-
-    #login_btn {
-        right: 10%;
+        margin-top: 15px;
+        position: relative; /* Fix button positioning */
     }
 
     #login_msg, #signup_msg {
         font-size: 18px;
-        top: 10%;
+        text-align: center;
     }
 }
 
 @media screen and (max-width: 480px) {
-    #login_msg, #signup_msg {
-        font-size: 16px;
-    }
-
-    #login_btn, #signup_btn {
-        width: 90px;
-        font-size: 12px;
+    #box {
+        width: 95%;
+        padding: 10px;
+        background-color:#fff;
     }
 
     #main {
-        width: 95%;
+        display:none;
     }
+
+    #loginform input, #signupform input {
+        font-size: 14px;
+    }
+
+    #login_btn, #signup_btn {
+        width: 100%;
+        font-size: 14px;
+    }
+
+    #login_msg, #signup_msg {
+        font-size: 16px;
+    }
+}
+
+/* Login Link */
+#loginLink {
+    text-decoration: none;
+    color: #1977CC;
+    transition: all 0.3s ease-in-out;
+    display: block;
+    margin-top: 10px;
+}
+
+#loginLink:hover {
+    opacity: 0.5;
 }
 
 
@@ -211,64 +237,49 @@ body {
 </head>
 <body>
     <div id="box">
-                    <div id="main"></div>
+                <div id="main"></div>
 
                     <div id="loginform">
                         <form action="loginLogicPatient.php" method="POST">
                             <h1>LOGIN</h1>
                             <input type="text" class="form-control mb-3" id="inputUsername" placeholder="Username" name="username"/><br>
                             <input type="password" class="form-control mb-3" id="inputPassword" placeholder="Password" name="password"/><br>
-                            <button class="btn btn-success btn-lg" type="submit" name="submit">Login</button>
+                            <button class="btn btn-success btn-lg" type="submit" name="submit">Login</button> <br>
+                            <a href="register.php" id="loginLink">Have an account?Login here</a>                          
                         </form>   
                     </div>
-                <!-- <form action="add.php" method="POST"> -->
-                    <div id="signupform">
-                        <!-- <h1>SIGN UP</h1>
-                        <input type="text" class="form-control mb-3" id="inputName" placeholder="Name" name="name" required><br>
-                        <input type="text" class="form-control mb-3" id="inputLastname" placeholder="Lastname" name="lastname" required><br>
-                        <input type="text" class="form-control mb-3" id="inputUsername" placeholder="Username" name="username" required><br>
-                        <input type="text" class="form-control mb-3" id="inputDiagnosis" placeholder="Diagnosis" name="diagnosis" required>
-                        <input type="password" class="form-control mb-3" id="inputPassword" placeholder="Password" name="password">
-                        <button >Sign Up</button> -->
-                    </div>
-                <!-- </form> -->
-                    <!-- <div id="login_msg">Have an account?</div> -->
-                    <div id="signup_msg">Welcome to our website!</div>
-
-                    <!-- <button id="login_btn">Login</button>
-                    <button id="signup_btn">Sign Up</button> -->
-
 
         </div>
 
-<script src="JQUERY%20Main.js"></script>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>    
-<!-- <script>
-          $(document).ready(function(){
-  $("#signup_btn").click(function(){
-    $("#main").stop().animate({left:"22.5%"},400)
-               .animate({left:"30%"},500);
-    
-    $("#loginform").css("visibility","hidden").stop().animate({left:"25%"},400);
+  
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(document).ready(function(){
+    $("#signup_btn").click(function(){
+      $("#main").stop().animate({left:"22.5%"},400)
+                 .animate({left:"30%"},500);
+      
+      $("#loginform").css("visibility","hidden").stop().animate({left:"25%"},400);
 
-    $("#signupform").css("visibility","visible").stop().animate({left:"17%"},400)
-                   .animate({left:"30%"},500);
+      $("#signupform").css("visibility","visible").stop().animate({left:"17%"},400)
+                     .animate({left:"30%"},500);
+    });
+
+    $("#login_btn").click(function(){
+      $("#main").stop().animate({left:"77.5%"},400)
+                 .animate({left:"70%"},500);
+
+      $("#signupform").css("visibility","hidden").stop().animate({left:"75%"},400);
+
+      $("#loginform").css("visibility", "visible").stop().animate({left:"83.5%"},400)
+                     .animate({left:"70%"},500);
+    });
   });
-
-  $("#login_btn").click(function(){
-    $("#main").stop().animate({left:"77.5%"},400)
-               .animate({left:"70%"},500);
-
-    $("#signupform").css("visibility","hidden").stop().animate({left:"75%"},400);
-
-    $("#loginform").css("visibility", "visible").stop().animate({left:"83.5%"},400)
-                   .animate({left:"70%"},500);
-  });
-});
-</script> -->
-
+</script>
 </body>
 </html>
+
+
 
     <!-- <div class="container">
         <div class="row">
@@ -285,4 +296,4 @@ body {
     </div> -->
    
    
-    <!-- <?php include("footer.php"); ?> -->
+    <?php include("footer.php"); ?>

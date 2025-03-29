@@ -6,7 +6,7 @@ include_once("config.php");
 if (isset($_SESSION['username'])) {
     echo "";
 } else {
-    header("Location: login.php");
+    header("Location: register.php");
     echo "You are not logged in.";
 }
 
@@ -106,6 +106,17 @@ $visits_count_data = $selectVisitsCount->fetch();
     transition: all 0.3s ease-in-out;   
   }
   #appointmentBtn:hover{
+    opacity:0.8;
+  }
+
+  #reviewsBtn{
+    border: none;
+    border-radius: 20px;
+    background-color: #1977CC;
+    color: white; 
+    transition: all 0.3s ease-in-out;   
+  }
+  #reviewsBtn:hover{
     opacity:0.8;
   }
   </style>
@@ -997,7 +1008,7 @@ $visits_count_data = $selectVisitsCount->fetch();
           </div>
 
           <div class="col-lg-8">
-            <form action="forms/contact.php" method="post" class="php-email-form" data-aos="fade-up" data-aos-delay="200">
+            <form action="reviews.php" method="POST" data-aos="fade-up" data-aos-delay="200">
               <div class="row gy-4">
 
                 <div class="col-md-6">
@@ -1009,19 +1020,15 @@ $visits_count_data = $selectVisitsCount->fetch();
                 </div>
 
                 <div class="col-md-12">
-                  <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
-                </div>
-
-                <div class="col-md-12">
                   <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
                 </div>
 
                 <div class="col-md-12 text-center">
-                  <div class="loading">Loading</div>
+                  <!-- <div class="loading">Loading</div>
                   <div class="error-message"></div>
-                  <div class="sent-message">Your message has been sent. Thank you!</div>
+                  <div class="sent-message">Your message has been sent. Thank you!</div> -->
 
-                  <button type="submit">Send Message</button>
+                  <button class="py-2 px-3" name="submit" type="submit" id="reviewsBtn">Send Message</button>
                 </div>
 
               </div>

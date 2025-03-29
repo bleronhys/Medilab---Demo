@@ -174,7 +174,7 @@ $visits = $prep->fetchAll();
 <body>
 <?php include_once("dashboardHeader2.php"); ?>  
 <div class="container-fluid">
-      <div class="row"> 
+      <div class="row mt-4 pt-4"> 
       <?php include_once("sidebar.php"); ?>
       
          <main role="main" class="col-12 col-md-10 ml-sm-auto px-4 mt-5">

@@ -6,7 +6,7 @@
 * License: https://bootstrapmade.com/license/
 */
 
-(function() {
+(function () {
   "use strict";
 
   /**
@@ -50,7 +50,7 @@
    * Toggle mobile nav dropdowns
    */
   document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-    navmenu.addEventListener('click', function(e) {
+    navmenu.addEventListener('click', function (e) {
       e.preventDefault();
       this.parentNode.classList.toggle('active');
       this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
@@ -127,7 +127,7 @@
    * Init swiper sliders
    */
   function initSwiper() {
-    document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
+    document.querySelectorAll(".init-swiper").forEach(function (swiperElement) {
       let config = JSON.parse(
         swiperElement.querySelector(".swiper-config").innerHTML.trim()
       );
@@ -145,7 +145,7 @@
   /**
    * Correct scrolling position upon page load for URLs containing hash links.
    */
-  window.addEventListener('load', function(e) {
+  window.addEventListener('load', function (e) {
     if (window.location.hash) {
       if (document.querySelector(window.location.hash)) {
         setTimeout(() => {
@@ -185,26 +185,28 @@
 })();
 
 
-$(document).ready(function(){
-  $("#signup_btn").click(function(){
-    $("#main").animate({left:"22.5%"},400);
-    $("#main").animate({left:"30%"},500);
-    $("#loginform").css("visibility","hidden");
-    $("#loginform").animate({left:"25%"},400);
+$(document).ready(function () {
+  $("#signup_btn").click(function () {
+    $("#main").animate({ left: "22.5%" }, 400);
+    $("#main").animate({ left: "30%" }, 500);
+    $("#loginform").css("visibility", "hidden");
+    $("#loginform").animate({ left: "25%" }, 400);
 
-    $("#signupform").animate({left:"17%"},400);
-    $("#signupform").animate({left:"30%"},500);
-    $("#signupform").css("visibility","visible");
+    $("#signupform").animate({ left: "17%" }, 400);
+    $("#signupform").animate({ left: "30%" }, 500);
+    $("#signupform").css("visibility", "visible");
   });
 
-  $("#login_btn").click(function(){
-    $("#main").animate({left:"77.5%"},400);
-    $("#main").animate({left:"70%"},500);
-    $("#signupform").css("visibility","hidden");
-    $("#signupform").animate({left:"75%"},400);
+  $("#login_btn").click(function () {
+    $("#main").animate({ left: "77.5%" }, 400);
+    $("#main").animate({ left: "70%" }, 500);
+    $("#signupform").css("visibility", "hidden");
+    $("#signupform").animate({ left: "75%" }, 400);
 
-    $("#loginform").animate({left:"83.5%"},400);
-    $("#loginform").animate({left:"70%"},500);
+    $("#loginform").animate({ left: "83.5%" }, 400);
+    $("#loginform").animate({ left: "70%" }, 500);
     $("#loginform").css("visibility", "visible");
   });
 });
+
+
