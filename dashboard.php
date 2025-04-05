@@ -15,6 +15,13 @@ $prep = $conn->prepare($sql);
 $prep->execute();
 $users = $prep->fetchAll();
 
+$searchTerm = isset($_POST['search']) ? $_POST['search'] : '';
+
+
+$sql = "SELECT * FROM patients WHERE name LIKE :searchTerm OR lastname LIKE :searchTerm";
+$prep = $conn->prepare($sql);
+$prep->execute([':searchTerm' => '%' . $searchTerm . '%']);
+$users = $prep->fetchAll();
 ?>
 
 <?php include('dashboardHeader2.php');?>
@@ -23,6 +30,14 @@ $users = $prep->fetchAll();
             <?php include_once("sidebar.php"); ?>
             <main role="main" class="col-12 col-md-10 ml-sm-auto px-4 mt-4">
                 <h1 class="h2">Dashboard</h1>
+                    <!-- Search Bar Form -->
+            <form method="POST" action="">
+                <div class="form-group col-12 col-md-10 d-flex mb-4">
+                 <input type="text" class="form-control me-3" name="search" placeholder="Search by name" value="<?php echo htmlspecialchars($searchTerm); ?>">
+                 <button type="submit" class="btn btn-primary ">Search</button>
+                </div>
+                
+            </form>
                 <div class="row row-cols-1 row-cols-md-3 g-4">
                     <?php foreach($users as $user){ ?>
                         <div class="col">
@@ -42,35 +57,6 @@ $users = $prep->fetchAll();
             </main>
         </div>
     </div>
-<!--     
-    <table class="table">
-               <thead class="table-light">
-                  <tr>
-                     <th>Id</th>
-                     <th>Name</th>
-                     <th>Lastname</th>
-                     <th>Username</th>
-                     <th>Diagnosis</th>
-                     <th>Actions</th>
-                  </tr>
-               </thead>
-               <tbody>
-                  <?php foreach($users as $user){ ?>
-                     <tr>
-                        <td><?php echo $user['id'];?></td>
-                        <td><?php echo $user['name'];?></td>
-                        <td><?php echo $user['lastname'];?></td>
-                        <td><?php echo $user['username'];?></td>
-                        <td><?php echo $user['diagnosis'];?></td>
-                        <td><?php echo "
-                        <a class='btn btn-danger' href='delete.php?id=$user[id]'> Delete </a> 
-                        <a class='btn btn-primary' href='edit.php?id=$user[id]'> Edit </a>"
-                        ?>
-                        </td>
-                     </tr>
-                     <?php } ?>
-               </tbody>
-            </table> -->
 <?php include('footer.php')?>
 
 

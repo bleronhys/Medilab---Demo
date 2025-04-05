@@ -30,7 +30,7 @@
                     <img src="userpfp.png" alt="Profile" class="profile-img">
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end bg-dark text-white" aria-labelledby="profileDropdown">
-                    <li><a class="dropdown-item bg-dark text-white" href="#">Profile</a></li>
+                    <li><a class="dropdown-item bg-dark text-white" href="editDoctors.php?id=<?php echo $_SESSION['id']; ?>">Profile</a></li>
                     <li><a class="dropdown-item bg-dark text-white" href="#">Settings</a></li>
                     <li><hr class="dropdown-divider"></li>
                     <li><a class="dropdown-item bg-dark text-white" href="logout.php"><i class="fa-solid fa-arrow-right-from-bracket"></i></a></li>
