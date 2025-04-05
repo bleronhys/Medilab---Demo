@@ -20,17 +20,9 @@
 
 <div class="container-fluid">
     <div class="row mt-4 pt-4">
-        <div class="col-2 bg-light sidebar">
-            <nav class="sidebar-sticky">
-                <ul class="nav flex-column">
-                    <li class="nav-item">
-                        <a href="dashboard.php" class="nav-link active text-dark"><i class="fa-solid fa-house"></i> Dashboard</a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
+        <?php include('sidebar.php');?>
 
-        <main role="main" class="col-10 ml-sm-auto px-4">
+        <main role="main" class="col-10 ml-sm-auto px-4 mt-4">
             <h1 class="h2">Edit User</h1>
             <div class="container">
                 <div class="row">
