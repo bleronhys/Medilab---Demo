@@ -1,13 +1,5 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+ 
     <style>
         .profile-img {
             width: 40px;
@@ -15,30 +7,372 @@
             border-radius: 50%;
             object-fit: cover;
         }
+        /*css variables*/
+:root {
+    --body-bg-color: #dce4e3;
+    --green: #18c29c;
+    --light-green: #8ed7c6;
+    --light-grey: #dce4e3;
+    --text-color: #084236;
+}
+
+/*reset*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+button {
+    border: none;
+    outline: none;
+    background: none; 
+    cursor: pointer;
+}
+
+input {
+    border: none; 
+    outline: none;
+    background: none; 
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+li {
+    list-style: none;
+}
+
+/*body*/
+body {
+    background-color: var(--body-bg-color);
+    color: var(--text-color); 
+    width: 100vw; 
+    height: auto; 
+    font-family: 'Poppins', sans-serif;
+    position: relative;
+}
+
+
+/*navbar*/
+.navbar {
+    z-index: 2;
+    width: 80px;
+    max-width: 4rem;
+    background-color: var(--green);
+    height: 100vh; 
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all .3s ease;
+}
+
+
+.navbar .navbar-container {
+    padding: 1rem; 
+}
+
+/*logo*/
+.navbar .navbar-container .navbar-logo-div {    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.7rem;
+    /* padding-left: 1rem; */
+}
+
+.navbar .navbar-container .navbar-logo-div .navbar-toggler {
+    transition: .2s ease-in-out;
+}
+
+.navbar .navbar-container .navbar-logo-div .navbar-toggler i { 
+  font-size: 1rem; 
+}
+
+.navbar .navbar-container .navbar-logo-div .navbar-toggler:hover {
+    color: var(--light-grey);
+}
+
+.navbar .navbar-container .navbar-logo-div .navbar-logo-link {
+    display: none; 
+}
+
+/*search*/
+.navbar .navbar-search {
+    width: 100%;
+    background-image: url('../img/search.svg');
+    background-repeat: no-repeat;
+    background-color: var(--light-green);
+    background-position: center;
+    
+    margin: 0 auto; 
+    /* background-position: 1rem 0.7rem; */
+    padding: 1rem;
+    /* padding-left: 3rem; */
+    border-radius: 10px; 
+    margin-bottom: 1.2rem; 
+}
+
+#icon-search {
+  position: absolute; 
+  color: var(--green);
+  font-size: 1.2rem;
+  top: 4.5rem; 
+  left: 1.4rem;
+}
+
+.navbar .navbar-search::placeholder { 
+    visibility: hidden;  
+    opacity: 0;
+}
+
+/*menu list*/
+.navbar .menu-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+}
+
+.navbar .menu-list .menu-item {    
+    width: 100%;
+}
+
+
+.navbar .menu-list .menu-item  .menu-link{    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem; 
+    transition: 0.2s ease-in-out; 
+    font-weight: 500;
+}
+
+
+.navbar .menu-list .menu-item  .menu-link .menu-link-text{   
+    display: none;
+    color: inherit; 
+}
+
+.navbar .menu-list .menu-item  .menu-link:hover,
+.navbar .menu-list .menu-item  .menu-link:hover
+{
+    color: var(--light-grey); 
+}
+
+/*user information div*/
+.navbar .user-container {
+    background-color: var(--light-green); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+}
+
+.navbar .user-container .user-info {
+    display: flex;
+  align-items: center;
+    gap: 0.4rem;
+    display: none;
+}
+
+.navbar .user-container .user-info i {
+    font-size: 1.2rem;
+}
+
+.navbar .user-container .user-info .user-details .user-name {
+    font-size: 1.1rem;
+    font-weight: light;
+}
+
+.navbar .user-container .user-info .user-details .user-occupation {
+    font-size: 0.9rem;
+    font-weight: lighter;
+}
+
+
+
+/*navbar.active*/
+/*navbar.active navbar*/
+.navbar.active {
+    width: 350px; 
+    max-width: 20%; 
+}
+
+/*navbar.active logo*/
+.navbar.active .navbar-container .navbar-logo-div {  
+    justify-content: space-between;
+    padding-left: 1rem; 
+}
+
+.navbar.active .navbar-container .navbar-logo-div .navbar-logo-link {
+    display: block; 
+}
+
+/*navbar.active search input*/
+.navbar.active .navbar-search {
+    background-position: 1rem 0.7rem;
+    padding: 1rem;
+    padding-left: 3rem;
+}
+
+.navbar.active #icon-search {
+  top: 5.1rem; 
+  left: 1.6rem;
+}
+
+.navbar.active .navbar-search::placeholder { 
+    visibility: visible;  
+    opacity: 1;
+}
+
+/*navbar.active menu*/
+.navbar.active .menu-list { 
+    padding-left: 1rem;
+}
+
+.navbar.active .menu-list .menu-item  .menu-link {
+    justify-content: flex-start;
+}
+
+.navbar.active .menu-list .menu-item  .menu-link .menu-link-text{   
+    display: inline;
+}
+
+/*navbar.active user container*/
+.navbar.active .user-container {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar.active .user-container .user-info {
+    display: flex; 
+}
+
+
+/*dashboard*/
+.dashboard { 
+    width: auto;
+    height: auto; 
+    margin-left: 5rem;
+}
+
+.navbar.active + .dashboard {
+    margin-left: 22%; 
+}
+
+
+
+/*media queries*/
+@media only screen and (max-width: 870px) {
+    .navbar.active {
+        max-width: 27%; 
+    }
+
+    .navbar.active + .dashboard { 
+        margin-left: 30%;
+    }
+} 
+
+@media only screen and (max-width: 670px) { 
+    .navbar.active { 
+        min-width: 100%;        
+    }
+
+    .navbar .navbar-container {
+        position: relative;
+        width: 100%;
+    }
+
+    .navbar .navbar-search { 
+        position: absolute;
+        border-radius: 0;
+        left: 0;
+    }
+
+    .navbar .menu-item {
+        position: relative;
+        top: 4rem;
+    }
+}
+
+@media only screen and (max-width: 350px) { 
+    .dashboard .title {
+        font-size: 1.7rem;
+    }
+}  
     </style>
-</head>
-  <body>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-md-nowrap shadow">
-    <div class="container-fluid">
-    <a class="navbar-brand col-sm-3 col-md-2 mr-0" href="#">
-          Welcome, 
-          <!-- <i><?php echo $_SESSION['username']; ?></i> -->
-         </a>
-        <div class="ms-auto">
-            <div class="dropdown bg-dark text-white">
-                <a href="#" class="d-flex align-items-center text-decoration-none dropdown-toggle" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
-                    <img src="userpfp.png" alt="Profile" class="profile-img">
-                </a>
-                <ul class="dropdown-menu dropdown-menu-end bg-dark text-white" aria-labelledby="profileDropdown">
-                    <li><a class="dropdown-item bg-dark text-white" href="#">Profile</a></li>
-                    <li><a class="dropdown-item bg-dark text-white" href="#">Settings</a></li>
-                    <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item bg-dark text-white" href="index.php"><i class="fa-solid fa-arrow-right-from-bracket"></i></a></li>
+
+ 
+    
+
+        
+        <!--aside bar-->
+        <nav class="navbar">            
+            <div class="navbar-container col-2">
+                <!--logo div-->
+                <div class="navbar-logo-div">
+                    <button class="navbar-toggler"><i class='fas fa-solid fa-bars'></i></button>
+                </div>
+              
+
+                <!--item list-->
+                <ul class="menu-list p-0">   
+                    <li class="menu-item">                        
+                        <a class="menu-link" href="#"> 
+                            <i class="fas fa-solid fa-table"></i>
+                            <span class="menu-link-text">Dashboard</span>                            
+                        </a>
+                    </li>
+                    <li class="menu-item">                        
+                        <a class="menu-link" href="#">
+                            <i class="fas fa-solid fa-paw"></i>
+                            <span class="menu-link-text">Pets</span>    
+                        </a>
+                    </li>
+                    <li class="menu-item">                        
+                        <a class="menu-link" class="menu-link" href="#">
+                            <i class="fas fa-solid fa-user"></i>
+                            <span class="menu-link-text">Customers</span>    
+                        </a>
+                    </li>
                 </ul>
             </div>
-        </div>
-    </div>
-</nav>
 
+            <!--div user info-->
+
+        </nav>
+
+        <!--dashboard-->
+        <script>
+            //elements 
+const btnToggler = window.document.querySelector(".navbar-toggler"); 
+const inputSearch = window.document.querySelector(".navbar-search"); 
+const iconSearch = window.document.querySelector("#icon-search");
+const navbar = window.document.querySelector(".navbar");
+
+//events
+btnToggler.addEventListener('click', () => {
+    navbar.classList.toggle('active'); 
+});
+
+inputSearch.addEventListener('click', () => {
+    if(!navbar.classList.contains("active")) {
+        navbar.classList.add('active'); 
+    }
+});
+
+iconSearch.addEventListener('click', () => {
+    if(!navbar.classList.contains("active")) {
+        navbar.classList.add('active'); 
+    }
+});
+
+        </script>
 
 
