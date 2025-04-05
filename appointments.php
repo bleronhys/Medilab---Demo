@@ -1,6 +1,9 @@
 <?php
     include_once("config.php");
 
+    if($_SESSION['admin'] == "false"){
+        header("Location: index1.php");
+    }
 
     if(isset($_POST['submit'])){
         $name = $_POST['name'];

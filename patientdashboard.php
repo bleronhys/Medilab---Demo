@@ -5,7 +5,9 @@ include_once('config.php');
 if(empty($_SESSION['username'])){
     header("Location: login.php");
 }
-
+if($_SESSION['admin'] == "false"){
+   header("Location: index1.php");
+}
 $sql = "SELECT * FROM patients";
 $prep = $conn->prepare($sql);
 $prep->execute();
@@ -16,8 +18,8 @@ include("dashboardHeader2.php");
 ?>
 
 <div class="container-fluid">
-      <div class="row mt-4 pt-4">
-      <?php include_once("sidebar.php"); ?>
+      <div class="row mt-4 pt-4">  <?php include_once("sidebar.php"); ?>
+    
 
          <main role="main" class="col-12 col-md-10 ml-sm-auto px-4 mt-4">
             <h1 class="h2">Patients</h1>

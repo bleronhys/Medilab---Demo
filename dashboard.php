@@ -6,6 +6,10 @@ if(empty($_SESSION['username'])){
    header("Location: login.php");
 }
 
+    if($_SESSION['admin'] == "false"){
+        header("Location: index1.php");
+    }
+
 $sql = "SELECT * FROM patients";
 $prep = $conn->prepare($sql);
 $prep->execute();

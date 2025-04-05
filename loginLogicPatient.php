@@ -22,6 +22,7 @@ if(isset($_POST['submit'])){
             if(password_verify($password, $data['password'])){
                 $_SESSION['username'] = $data['username'];
                 $_SESSION['id'] = $data['id'];
+                $_SESSION['admin'] = "false";
                 header("Location: index1.php");
             }
             else{

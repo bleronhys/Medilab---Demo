@@ -8,6 +8,10 @@ if(empty($_SESSION['username'])){
     header("Location: login.php");
 }
 
+// if($_SESSION['admin'] == "false"){
+//   header("Location: index1.php");
+// }
+
 $sql = "SELECT CONCAT(name,' ' ,lastname) AS fullname FROM patients WHERE id = :id";
 $prep = $conn->prepare($sql);
 $prep->bindParam(":id", $id);
@@ -172,10 +176,14 @@ $visits = $prep->fetchAll();
    </style>
 </head>
 <body>
+  <?php if($_SESSION['admin'] == "true"){ ?>
 <?php include_once("dashboardHeader2.php"); ?>  
+<?php } ?>
 <div class="container-fluid">
       <div class="row mt-4 pt-4"> 
+      <?php if($_SESSION['admin'] == "true"){ ?>
       <?php include_once("sidebar.php"); ?>
+      <?php } ?>
       
          <main role="main" class="col-12 col-md-10 ml-sm-auto px-4 mt-5">
             <h1 class="h2">Visits for <?php echo $patient['fullname']?></h1>

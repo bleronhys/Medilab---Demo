@@ -33,7 +33,7 @@
                     <li><a class="dropdown-item bg-dark text-white" href="#">Profile</a></li>
                     <li><a class="dropdown-item bg-dark text-white" href="#">Settings</a></li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item bg-dark text-white" href="index.php"><i class="fa-solid fa-arrow-right-from-bracket"></i></a></li>
+                    <li><a class="dropdown-item bg-dark text-white" href="logout.php"><i class="fa-solid fa-arrow-right-from-bracket"></i></a></li>
                 </ul>
             </div>
         </div>
