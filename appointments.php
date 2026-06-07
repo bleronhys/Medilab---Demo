@@ -1,10 +1,6 @@
 <?php
     include_once("config.php");
 
-    if($_SESSION['admin'] == "false"){
-        header("Location: index1.php");
-    }
-
     if(isset($_POST['submit'])){
         $name = $_POST['name'];
         $email = $_POST['email'];
@@ -14,6 +10,7 @@
 
         if (empty($name) || empty($email) || empty($number) || empty($date)) {
             echo "Empty values!";
+            exit();
         }
         else{
             echo $date;
@@ -28,9 +25,15 @@
 
             if ($insertSQL->execute()) {
                 echo "<script>alert('Values added successfully!'); window.location.href='index1.php';</script>";
+                exit();
             } else {
                 echo "<script>alert('Error adding values. Please try again.'); window.history.back();</script>";
+                exit();
             }
         }
+    }
+
+    if($_SESSION['admin'] == "false"){
+        header("Location: index1.php");
     }
 ?>

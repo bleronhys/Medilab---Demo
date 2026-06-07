@@ -50,7 +50,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="style.css" rel="stylesheet">
-    <title>Document</title>
+    <title>Medilab Appointments</title>
 </head>
 <body>
 <?php include('dashboardHeader2.php'); ?>
@@ -78,13 +78,14 @@
                                             $appointmentsForDayPage = array_slice($appointmentsForDay, $start, $appointmentsPerPage);
 
                                             foreach ($appointmentsForDayPage as $appointment) {
+                                                $appointmentDate = (new DateTime($appointment['date']))->format('d.m.Y');
                                                 echo "<td class='active'>
-                                                          <h4>" . $appointment['name'] . "</h4>
-                                                          <p>" . $appointment['email'] . "</p>
+                                                          <h4>" . htmlspecialchars($appointment['name']) . "</h4>
+                                                          <p>" . htmlspecialchars($appointment['email']) . "</p>
                                                           <div class='hover'>
-                                                              <h4>" . $formattedDate . "</h4>
-                                                              <p>"  . $appointment['time'] . "</p>
-                                                              <a href=markApponintmentAsDone.php?id=". $appointment['id'] ." class='btn btn-success'>Mark as done</a>
+                                                              <h4>" . htmlspecialchars($appointmentDate) . "</h4>
+                                                              <p>"  . htmlspecialchars($appointment['time']) . "</p>
+                                                              <a href='markApponintmentAsDone.php?id=". htmlspecialchars($appointment['id']) ."' class='btn btn-success'>Mark as done</a>
                                                           </div>
                                                       </td>";
                                             }

@@ -179,5 +179,97 @@
   }
   }
 
+/* Dashboard polish */
+body {
+  background: #f4f7fb;
+  color: #24384d;
+}
+
+main[role="main"] {
+  min-height: calc(100vh - 90px);
+}
+
+main[role="main"] .h2 {
+  color: #172f49;
+  font-weight: 800;
+  letter-spacing: 0;
+  margin-bottom: 22px;
+}
+
+.card,
+.table {
+  border: 1px solid #dfe9f3;
+  border-radius: 8px;
+  box-shadow: 0 16px 42px rgba(23, 50, 77, 0.08);
+}
+
+.card {
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 50px rgba(23, 50, 77, 0.12);
+}
+
+.table {
+  overflow: hidden;
+  background: #fff;
+}
+
+.table th {
+  color: #17324d;
+  font-weight: 800;
+}
+
+.btn {
+  border-radius: 7px;
+  font-weight: 700;
+}
+
+.schedule-table {
+  border-radius: 8px;
+  box-shadow: 0 18px 46px rgba(23, 50, 77, 0.08);
+}
+
+.schedule-table table {
+  margin-bottom: 0;
+}
+
+.schedule-table table tbody td.day {
+  background: #eef6ff;
+  color: #17324d;
+}
+
+.schedule-table table tbody td.active {
+  background: #fff;
+}
+
+.schedule-table table tbody td.active h4 {
+  color: #17324d;
+}
+
+.schedule-table table tbody td .hover {
+  background: linear-gradient(145deg, #0f6fc9, #1595b7);
+  box-shadow: 0 18px 45px rgba(15, 111, 201, 0.24);
+}
+
+@media screen and (max-width: 767px) {
+  .row.mt-4.pt-4 {
+    margin-top: 5rem !important;
+  }
+
+  .sidebar.vh-100 {
+    height: auto !important;
+  }
+
+  .table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
 
 

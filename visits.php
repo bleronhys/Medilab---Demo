@@ -160,8 +160,8 @@ $visits = $prep->fetchAll();
     <div class="topbar d-flex align-items-center">
       <div class="container d-flex justify-content-center justify-content-md-between">
         <div class="contact-info d-flex align-items-center">
-          <i class="bi bi-envelope"><a href="mailto:contact@example.com">contact@example.com</a></i>
-          <i class="bi bi-phone ms-4"><span>+1 5589 55488 55</span></i>
+          <i class="bi bi-envelope"><a href="mailto:care@medilab.com">care@medilab.com</a></i>
+          <i class="bi bi-phone ms-4"><span>+1 558 955 4885</span></i>
         </div>
         <div class="social-links d-none d-md-flex align-items-center">
           <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
@@ -174,7 +174,7 @@ $visits = $prep->fetchAll();
 
     <div class="branding d-flex align-items-center">
       <div class="container d-flex align-items-center justify-content-between">
-        <a href="index.html" class="logo me-auto"><h1 class="sitename">Medilab</h1></a>
+        <a href="index1.php" class="logo me-auto"><h1 class="sitename">Medilab</h1></a>
         <nav id="navmenu" class="navmenu">
           <ul>
             <li><a href="#hero" class="active">Home</a></li>

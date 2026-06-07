@@ -1739,3 +1739,289 @@ section,
 .starter-section {
   /* Add your styles here */
 }
+
+/*--------------------------------------------------------------
+# Premium polish overrides
+--------------------------------------------------------------*/
+:root {
+  --accent-color: #0f6fc9;
+  --heading-color: #17324d;
+  --default-color: #4f6072;
+  --surface-color: #ffffff;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+.section {
+  padding: 84px 0;
+}
+
+.section-title {
+  padding-bottom: 48px;
+}
+
+.section-title h2 {
+  font-size: 34px;
+  letter-spacing: 0;
+}
+
+.section-title p {
+  max-width: 720px;
+  margin: 0 auto;
+  color: #657789;
+  font-size: 16px;
+}
+
+.header {
+  box-shadow: 0 10px 30px rgba(24, 58, 91, 0.07);
+}
+
+.header .topbar {
+  background: linear-gradient(90deg, #0d5ea8, #1595b7);
+}
+
+.header .branding {
+  min-height: 76px;
+}
+
+.header .logo h1,
+.header .logo .sitename {
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.navmenu a {
+  font-weight: 700;
+}
+
+.cta-btn,
+#appointmentBtn,
+.contact .php-email-form button[type=submit] {
+  box-shadow: 0 12px 26px rgba(15, 111, 201, 0.24);
+}
+
+.cta-btn:hover,
+#appointmentBtn:hover,
+.contact .php-email-form button[type=submit]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px rgba(15, 111, 201, 0.3);
+}
+
+.hero {
+  min-height: 720px;
+}
+
+.hero:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.82) 42%, rgba(255, 255, 255, 0.36) 100%);
+  z-index: 1;
+}
+
+.hero .container {
+  z-index: 2;
+}
+
+.hero .welcome h2 {
+  max-width: 760px;
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.02;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.hero .welcome p {
+  max-width: 680px;
+  color: #40556b;
+  font-size: clamp(17px, 2vw, 21px);
+  line-height: 1.7;
+}
+
+.hero .why-box {
+  border-radius: 8px;
+  background: linear-gradient(145deg, #0f6fc9, #1595b7);
+  box-shadow: 0 24px 55px rgba(15, 111, 201, 0.28);
+}
+
+.hero .icon-box,
+.services .service-item,
+.doctors .team-member,
+.faq .faq-item,
+.testimonials .testimonial-item,
+.contact .info-item {
+  border: 1px solid rgba(15, 111, 201, 0.1);
+  border-radius: 8px;
+  box-shadow: 0 18px 45px rgba(23, 50, 77, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hero .icon-box:hover,
+.services .service-item:hover,
+.doctors .team-member:hover,
+.faq .faq-item:hover,
+.testimonials .testimonial-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 60px rgba(23, 50, 77, 0.13);
+  border-color: rgba(15, 111, 201, 0.18);
+}
+
+.about img,
+.departments .tab-pane img,
+.gallery .gallery-item img {
+  border-radius: 8px;
+}
+
+.about .content ul li i {
+  background: #edf7ff;
+  border-radius: 14px;
+  min-width: 56px;
+  height: 56px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stats {
+  background: linear-gradient(180deg, #f3f9ff 0%, #ffffff 100%);
+}
+
+.stats i {
+  box-shadow: 0 16px 35px rgba(15, 111, 201, 0.16);
+}
+
+.services .service-item {
+  height: 100%;
+}
+
+.appointment {
+  background: linear-gradient(135deg, #f5fbff 0%, #ffffff 54%, #eef8f8 100%);
+}
+
+.appointment .appointment-form,
+.contact .php-email-form {
+  background: #ffffff;
+  border: 1px solid rgba(15, 111, 201, 0.1);
+  border-radius: 8px;
+  padding: 32px;
+  box-shadow: 0 22px 60px rgba(23, 50, 77, 0.09);
+}
+
+.appointment .form-control,
+.contact .php-email-form input[type=text],
+.contact .php-email-form input[type=email],
+.contact .php-email-form textarea {
+  min-height: 48px;
+  border: 1px solid #d8e4ee;
+  border-radius: 8px;
+  background-color: #fbfdff;
+}
+
+.appointment textarea.form-control,
+.contact .php-email-form textarea {
+  min-height: 140px;
+}
+
+.appointment .form-control:focus,
+.contact .php-email-form input[type=text]:focus,
+.contact .php-email-form input[type=email]:focus,
+.contact .php-email-form textarea:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 4px rgba(15, 111, 201, 0.1);
+}
+
+.appointment-alert {
+  max-width: 760px;
+  margin: 0 auto 24px;
+  padding: 16px 18px;
+  border-radius: 8px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.appointment-alert.success {
+  color: #0d6848;
+  background: #e7f8f1;
+  border: 1px solid #bce8d6;
+}
+
+.appointment-alert.error {
+  color: #9b2330;
+  background: #fff0f2;
+  border: 1px solid #fac7cf;
+}
+
+.departments .nav-link {
+  border-radius: 8px 0 0 8px;
+}
+
+.departments .details p {
+  line-height: 1.75;
+}
+
+.footer {
+  background: #f5f9fc;
+}
+
+.footer .footer-links a:hover {
+  padding-left: 4px;
+}
+
+@media (max-width: 1199px) {
+  .hero {
+    min-height: auto;
+    padding: 96px 0 70px;
+  }
+}
+
+@media (max-width: 767px) {
+  .section {
+    padding: 62px 0;
+  }
+
+  .header .topbar {
+    height: auto;
+    padding: 8px 0;
+  }
+
+  .header .topbar .contact-info {
+    flex-wrap: wrap;
+    gap: 6px 16px;
+  }
+
+  .hero .content {
+    margin-top: 28px;
+  }
+
+  .hero .welcome,
+  .hero .content {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+
+  .hero .welcome h2 {
+    font-size: 36px;
+  }
+
+  .appointment .appointment-form,
+  .contact .php-email-form {
+    padding: 22px;
+  }
+
+  .doctors .team-member {
+    flex-direction: column;
+  }
+
+  .doctors .team-member .pic {
+    width: 100%;
+    margin: 0 0 18px;
+  }
+
+  .doctors .team-member .pic img {
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+  }
+}

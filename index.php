@@ -3,6 +3,42 @@
 
 include_once("config.php");
 
+$appointment_notice = '';
+$appointment_notice_type = '';
+
+if (isset($_POST['submit'])) {
+  $name = trim($_POST['name'] ?? '');
+  $email = trim($_POST['email'] ?? '');
+  $number = trim($_POST['number'] ?? '');
+  $date = trim($_POST['date'] ?? '');
+  $time = trim($_POST['time'] ?? '');
+
+  if ($name === '' || $email === '' || $number === '' || $date === '' || $time === '') {
+    $appointment_notice = 'Please complete all required appointment fields.';
+    $appointment_notice_type = 'error';
+  } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $appointment_notice = 'Please enter a valid email address.';
+    $appointment_notice_type = 'error';
+  } else {
+    $sql = "INSERT INTO appointments (name, email, number, date, time) VALUES (:name, :email, :number, :date, :time)";
+    $insertAppointment = $conn->prepare($sql);
+    $insertAppointment->bindParam(':name', $name);
+    $insertAppointment->bindParam(':email', $email);
+    $insertAppointment->bindParam(':number', $number);
+    $insertAppointment->bindParam(':date', $date);
+    $insertAppointment->bindParam(':time', $time);
+
+    if ($insertAppointment->execute()) {
+      $appointment_notice = 'Your appointment request has been received. Our team will confirm it shortly.';
+      $appointment_notice_type = 'success';
+      $_POST = [];
+    } else {
+      $appointment_notice = 'We could not submit your appointment. Please try again.';
+      $appointment_notice_type = 'error';
+    }
+  }
+}
+
 
 $sql = "SELECT COUNT(*) as doctor_count FROM doctors";
 $selectDoctorsCount = $conn->prepare($sql);
@@ -19,11 +55,14 @@ $selectAppointmentsCount = $conn->prepare($sql);
 $selectAppointmentsCount->execute();
 $appointments_count_data = $selectAppointmentsCount->fetch();
 
-$sql = "SELECT COUNT(*) AS patient_visit_count FROM visits WHERE patient_id = :id";
-$selectVisitsCount = $conn->prepare($sql);
-$selectVisitsCount->bindParam(":id", $_SESSION['id']);
-$selectVisitsCount->execute();
-$visits_count_data = $selectVisitsCount->fetch();
+$visits_count_data = ['patient_visit_count' => 0];
+if (isset($_SESSION['id'])) {
+  $sql = "SELECT COUNT(*) AS patient_visit_count FROM visits WHERE patient_id = :id";
+  $selectVisitsCount = $conn->prepare($sql);
+  $selectVisitsCount->bindParam(":id", $_SESSION['id']);
+  $selectVisitsCount->execute();
+  $visits_count_data = $selectVisitsCount->fetch();
+}
 
 ?>
 <?php
@@ -46,9 +85,9 @@ $visits_count_data = $selectVisitsCount->fetch();
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>Index - Medilab Bootstrap Template</title>
-  <meta name="description" content="">
-  <meta name="keywords" content="">
+  <title>Medilab | Modern Clinic & Patient Care</title>
+  <meta name="description" content="Medilab is a modern clinic website for booking appointments, exploring departments, and connecting patients with trusted doctors.">
+  <meta name="keywords" content="clinic, doctors, appointments, healthcare, patient care, medical center">
 
   <!-- Favicons -->
   <link href="assets/img/favicon.png" rel="icon">
@@ -99,8 +138,8 @@ $visits_count_data = $selectVisitsCount->fetch();
     <div class="topbar d-flex align-items-center">
       <div class="container d-flex justify-content-center justify-content-md-between">
         <div class="contact-info d-flex align-items-center">
-          <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:contact@example.com">contact@example.com</a></i>
-          <i class="bi bi-phone d-flex align-items-center ms-4"><span>+1 5589 55488 55</span></i>
+          <i class="bi bi-envelope d-flex align-items-center"><a href="mailto:care@medilab.com">care@medilab.com</a></i>
+          <i class="bi bi-phone d-flex align-items-center ms-4"><span>+1 558 955 4885</span></i>
         </div>
         <div class="social-links d-none d-md-flex align-items-center">
           <a href="#" class="twitter"><i class="bi bi-twitter-x"></i></a>
@@ -133,10 +172,10 @@ $visits_count_data = $selectVisitsCount->fetch();
         </nav>
 
         <form method="post">
-          <button type="submit" class="cta-btn d-sm-block border " name="redirect">Sign Up</button>
+          <button type="submit" class="cta-btn d-sm-block border " name="redirect">Create Account</button>
       </form>
       <form method="post">
-          <button type="submit" class="d-sm-block bg-transparent border-0 mx-2 mx-lg-3" name="redirect1"><i class="fa-solid fa-user fa-lg"></i></button>
+          <button type="submit" class="d-sm-block bg-transparent border-0 mx-2 mx-lg-3" name="redirect1" aria-label="Log in"><i class="fa-solid fa-user fa-lg"></i></button>
       </form>
       
         <!-- <a class="cta-btn d-sm-block" href="register.php" target="_blank">Make an Appointment</a> -->
@@ -151,13 +190,13 @@ $visits_count_data = $selectVisitsCount->fetch();
     <!-- Hero Section -->
     <section id="hero" class="hero section light-background">
 
-      <img src="assets/img/hero-bg.jpg" alt="" data-aos="fade-in">
+      <img src="assets/img/hero-bg.jpg" alt="Doctor consulting a patient in a bright medical office" data-aos="fade-in">
 
       <div class="container position-relative">
 
         <div class="welcome position-relative" data-aos="fade-down" data-aos-delay="100">
-          <h2>WELCOME TO MEDILAB</h2>
-          <p>We are team of talented designers making websites with Bootstrap</p>
+          <h2>Trusted care, simpler appointments</h2>
+          <p>Premium outpatient care with experienced doctors, clear communication, and a patient-first digital experience.</p>
         </div><!-- End Welcome -->
 
         <div class="content row gy-4">
@@ -165,8 +204,7 @@ $visits_count_data = $selectVisitsCount->fetch();
             <div class="why-box" data-aos="zoom-out" data-aos-delay="200">
               <h3>Why Choose Medilab?</h3>
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit
-                Asperiores dolores sed et. Tenetur quia eos. Autem tempore quibusdam vel necessitatibus optio ad corporis.
+                From preventive checkups to specialist visits, Medilab combines coordinated clinical care with convenient online scheduling and organized patient records.
               </p>
               <div class="text-center">
                 <!-- <button type="submit" class="cta-btn d-sm-block border more-btn">Learn More</button> -->
@@ -182,24 +220,24 @@ $visits_count_data = $selectVisitsCount->fetch();
                 <div class="col-xl-4 d-flex align-items-stretch">
                   <div class="icon-box" data-aos="zoom-out" data-aos-delay="300">
                     <i class="bi bi-clipboard-data"></i>
-                    <h4>Corporis voluptates officia eiusmod</h4>
-                    <p>Consequuntur sunt aut quasi enim aliquam quae harum pariatur laboris nisi ut aliquip</p>
+                    <h4>Easy appointment requests</h4>
+                    <p>Patients can request a preferred date and time in minutes, with every request tracked for the care team.</p>
                   </div>
                 </div><!-- End Icon Box -->
 
                 <div class="col-xl-4 d-flex align-items-stretch">
                   <div class="icon-box" data-aos="zoom-out" data-aos-delay="400">
                     <i class="bi bi-gem"></i>
-                    <h4>Ullamco laboris ladore pan</h4>
-                    <p>Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt</p>
+                    <h4>Specialist-led departments</h4>
+                    <p>Focused cardiology, neurology, pediatrics, hepatology, and eye-care services under one coordinated clinic.</p>
                   </div>
                 </div><!-- End Icon Box -->
 
                 <div class="col-xl-4 d-flex align-items-stretch">
                   <div class="icon-box" data-aos="zoom-out" data-aos-delay="500">
                     <i class="bi bi-inboxes"></i>
-                    <h4>Labore consequatur incidid dolore</h4>
-                    <p>Aut suscipit aut cum nemo deleniti aut omnis. Doloribus ut maiores omnis facere</p>
+                    <h4>Clean patient workflow</h4>
+                    <p>Doctors and administrators can review patients, visits, and appointments through dedicated dashboards.</p>
                   </div>
                 </div><!-- End Icon Box -->
 
@@ -220,35 +258,35 @@ $visits_count_data = $selectVisitsCount->fetch();
         <div class="row gy-4 gx-5">
 
           <div class="col-lg-6 position-relative align-self-start" data-aos="fade-up" data-aos-delay="200">
-            <img src="assets/img/about.jpg" class="img-fluid" alt="">
+            <img src="assets/img/about.jpg" class="img-fluid" alt="Medical team reviewing patient information">
             <a href="https://www.youtube.com/watch?v=Y7f98aduVJ8" class="glightbox pulsating-play-btn"></a>
           </div>
 
           <div class="col-lg-6 content" data-aos="fade-up" data-aos-delay="100">
-            <h3>About Us</h3>
+            <h3>Care designed around real people</h3>
             <p>
-              Dolor iure expedita id fuga asperiores qui sunt consequatur minima. Quidem voluptas deleniti. Sit quia molestiae quia quas qui magnam itaque veritatis dolores. Corrupti totam ut eius incidunt reiciendis veritatis asperiores placeat.
+              Medilab is built for patients who want reliable answers, efficient appointments, and a clinic team that treats every visit with focus and respect.
             </p>
             <ul>
               <li>
                 <i class="fa-solid fa-vial-circle-check"></i>
                 <div>
-                  <h5>Ullamco laboris nisi ut aliquip consequat</h5>
-                  <p>Magni facilis facilis repellendus cum excepturi quaerat praesentium libre trade</p>
+                  <h5>Evidence-informed consultations</h5>
+                  <p>Doctors document diagnosis, treatment, and visit history so care decisions stay clear and consistent.</p>
                 </div>
               </li>
               <li>
                 <i class="fa-solid fa-pump-medical"></i>
                 <div>
-                  <h5>Magnam soluta odio exercitationem reprehenderi</h5>
-                  <p>Quo totam dolorum at pariatur aut distinctio dolorum laudantium illo direna pasata redi</p>
+                  <h5>Coordinated clinic operations</h5>
+                  <p>Appointments, patient records, and doctor workflows are organized in one practical system.</p>
                 </div>
               </li>
               <li>
                 <i class="fa-solid fa-heart-circle-xmark"></i>
                 <div>
-                  <h5>Voluptatem et qui exercitationem</h5>
-                  <p>Et velit et eos maiores est tempora et quos dolorem autem tempora incidunt maxime veniam</p>
+                  <h5>Patient-first experience</h5>
+                  <p>From sign-up to follow-up, every step is shaped to feel simple, respectful, and dependable.</p>
                 </div>
               </li>
             </ul>
@@ -304,7 +342,7 @@ $visits_count_data = $selectVisitsCount->fetch();
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Services</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <p>Comprehensive outpatient services for prevention, diagnosis, treatment planning, and follow-up care.</p>
       </div><!-- End Section Title -->
 
       <div class="container">
@@ -317,9 +355,9 @@ $visits_count_data = $selectVisitsCount->fetch();
                 <i class="fas fa-heartbeat"></i>
               </div>
               <a href="#" class="stretched-link">
-                <h3>Nesciunt Mete</h3>
+                <h3>Primary Care Visits</h3>
               </a>
-              <p>Provident nihil minus qui consequatur non omnis maiores. Eos accusantium minus dolores iure perferendis tempore et consequatur.</p>
+              <p>Routine consultations, ongoing health monitoring, and clear next steps for patients and families.</p>
             </div>
           </div><!-- End Service Item -->
 
@@ -329,9 +367,9 @@ $visits_count_data = $selectVisitsCount->fetch();
                 <i class="fas fa-pills"></i>
               </div>
               <a href="#" class="stretched-link">
-                <h3>Eosle Commodi</h3>
+                <h3>Medication Guidance</h3>
               </a>
-              <p>Ut autem aut autem non a. Sint sint sit facilis nam iusto sint. Libero corrupti neque eum hic non ut nesciunt dolorem.</p>
+              <p>Thoughtful medication review and treatment advice to help patients understand and follow their plan.</p>
             </div>
           </div><!-- End Service Item -->
 
@@ -341,9 +379,9 @@ $visits_count_data = $selectVisitsCount->fetch();
                 <i class="fas fa-hospital-user"></i>
               </div>
               <a href="#" class="stretched-link">
-                <h3>Ledo Markt</h3>
+                <h3>Patient Records</h3>
               </a>
-              <p>Ut excepturi voluptatem nisi sed. Quidem fuga consequatur. Minus ea aut. Vel qui id voluptas adipisci eos earum corrupti.</p>
+              <p>Organized visit history, diagnosis notes, and treatment details available for better continuity of care.</p>
             </div>
           </div><!-- End Service Item -->
 
@@ -353,9 +391,9 @@ $visits_count_data = $selectVisitsCount->fetch();
                 <i class="fas fa-dna"></i>
               </div>
               <a href="#" class="stretched-link">
-                <h3>Asperiores Commodit</h3>
+                <h3>Diagnostics Review</h3>
               </a>
-              <p>Non et temporibus minus omnis sed dolor esse consequatur. Cupiditate sed error ea fuga sit provident adipisci neque.</p>
+              <p>Focused evaluation of symptoms, risk factors, and lab or imaging results when specialist review is needed.</p>
               <a href="#" class="stretched-link"></a>
             </div>
           </div><!-- End Service Item -->
@@ -366,9 +404,9 @@ $visits_count_data = $selectVisitsCount->fetch();
                 <i class="fas fa-wheelchair"></i>
               </div>
               <a href="#" class="stretched-link">
-                <h3>Velit Doloremque</h3>
+                <h3>Accessible Care</h3>
               </a>
-              <p>Cumque et suscipit saepe. Est maiores autem enim facilis ut aut ipsam corporis aut. Sed animi at autem alias eius labore.</p>
+              <p>Supportive care pathways for patients who need extra assistance before, during, or after their visit.</p>
               <a href="#" class="stretched-link"></a>
             </div>
           </div><!-- End Service Item -->
@@ -379,9 +417,9 @@ $visits_count_data = $selectVisitsCount->fetch();
                 <i class="fas fa-notes-medical"></i>
               </div>
               <a href="#" class="stretched-link">
-                <h3>Dolori Architecto</h3>
+                <h3>Follow-up Planning</h3>
               </a>
-              <p>Hic molestias ea quibusdam eos. Fugiat enim doloremque aut neque non et debitis iure. Corrupti recusandae ducimus enim.</p>
+              <p>Practical follow-up schedules and documented treatment plans that help patients stay on track.</p>
               <a href="#" class="stretched-link"></a>
             </div>
           </div><!-- End Service Item -->
@@ -398,40 +436,47 @@ $visits_count_data = $selectVisitsCount->fetch();
 <!-- Section Title -->
 <div class="container section-title" data-aos="fade-up">
   <h2>Appointment</h2>
+  <p>Tell us when you would like to visit. The clinic team will review your request and confirm the schedule.</p>
 </div><!-- End Section Title -->
 
 <div class="container" data-aos="fade-up" data-aos-delay="100">
 
-<form action="" method="POST" role="form">
+<?php if ($appointment_notice !== '') { ?>
+  <div class="appointment-alert <?php echo $appointment_notice_type === 'success' ? 'success' : 'error'; ?>" role="status">
+    <?php echo htmlspecialchars($appointment_notice); ?>
+  </div>
+<?php } ?>
+
+<form action="#appointment" method="POST" role="form" class="appointment-form">
     <div class="row">
       <div class="col-md-4 form-group">
-        <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" required="">
+        <input type="text" name="name" class="form-control" id="name" placeholder="Your Name" value="<?php echo htmlspecialchars($_POST['name'] ?? ''); ?>" required="">
       </div>
       <div class="col-md-4 form-group mt-3 mt-md-0">
-        <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" required="">
+        <input type="email" class="form-control" name="email" id="email" placeholder="Your Email" value="<?php echo htmlspecialchars($_POST['email'] ?? ''); ?>" required="">
       </div>
       <div class="col-md-4 form-group mt-3 mt-md-0">
-        <input type="tel" class="form-control" name="number" id="phone" placeholder="Your Phone" required="">
+        <input type="tel" class="form-control" name="number" id="phone" placeholder="Your Phone" value="<?php echo htmlspecialchars($_POST['number'] ?? ''); ?>" required="">
       </div>
     </div>
     <div class="row">
       <div class="col-md-12 form-group mt-3">
-        <input type="date" name="date" class="form-control datepicker" id="date" placeholder="Appointment Date" required="">
+        <input type="date" name="date" class="form-control datepicker" id="date" placeholder="Appointment Date" value="<?php echo htmlspecialchars($_POST['date'] ?? ''); ?>" required="">
       </div>
     </div>
     <div class="row">
       <div class="col-md-12 form-group mt-3">
-        <input type="time" name="time" class="form-control timepicker" id="time" placeholder="Appointment Time" required="">
+        <input type="time" name="time" class="form-control timepicker" id="time" placeholder="Appointment Time" value="<?php echo htmlspecialchars($_POST['time'] ?? ''); ?>" required="">
       </div>
     </div>
 
     <div class="form-group mt-3">
-      <textarea class="form-control" name="message" rows="5" placeholder="Message (Optional)"></textarea>
+      <textarea class="form-control" name="message" rows="5" placeholder="Message (Optional)"><?php echo htmlspecialchars($_POST['message'] ?? ''); ?></textarea>
     </div>
     <div class="mt-3">
       <div class="loading"></div>
       <div class="error-message"></div>
-      <div class="text-center"><button class="py-2 px-3" name="submit" type="submit" id="appointmentBtn">Make an Appointment</button></div>
+      <div class="text-center"><button class="py-2 px-3" name="submit" type="submit" id="appointmentBtn">Request Appointment</button></div>
     </div>
   </form>
 
@@ -446,7 +491,7 @@ $visits_count_data = $selectVisitsCount->fetch();
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Departments</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <p>Specialized teams for the most common patient needs, supported by clean records and coordinated scheduling.</p>
       </div><!-- End Section Title -->
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
@@ -477,59 +522,59 @@ $visits_count_data = $selectVisitsCount->fetch();
                 <div class="row">
                   <div class="col-lg-8 details order-2 order-lg-1">
                     <h3>Cardiology</h3>
-                    <p class="fst-italic">Qui laudantium consequatur laborum sit qui ad sapiente dila parde sonata raqer a videna mareta paulona marka</p>
-                    <p>Et nobis maiores eius. Voluptatibus ut enim blanditiis atque harum sint. Laborum eos ipsum ipsa odit magni. Incidunt hic ut molestiae aut qui. Est repellat minima eveniet eius et quis magni nihil. Consequatur dolorem quaerat quos qui similique accusamus nostrum rem vero</p>
+                    <p class="fst-italic">Cardiac assessment, rhythm concerns, prevention guidance, and follow-up planning.</p>
+                    <p>Our cardiology workflow helps patients understand symptoms, track risk factors, and leave each visit with clear treatment or monitoring instructions.</p>
                   </div>
                   <div class="col-lg-4 text-center order-1 order-lg-2">
-                    <img src="assets/img/departments-1.jpg" alt="" class="img-fluid">
+                    <img src="assets/img/departments-1.jpg" alt="Cardiology department equipment" class="img-fluid">
                   </div>
                 </div>
               </div>
               <div class="tab-pane" id="departments-tab-2">
                 <div class="row">
                   <div class="col-lg-8 details order-2 order-lg-1">
-                    <h3>Et blanditiis nemo veritatis excepturi</h3>
-                    <p class="fst-italic">Qui laudantium consequatur laborum sit qui ad sapiente dila parde sonata raqer a videna mareta paulona marka</p>
-                    <p>Ea ipsum voluptatem consequatur quis est. Illum error ullam omnis quia et reiciendis sunt sunt est. Non aliquid repellendus itaque accusamus eius et velit ipsa voluptates. Optio nesciunt eaque beatae accusamus lerode pakto madirna desera vafle de nideran pal</p>
+                    <h3>Neurology</h3>
+                    <p class="fst-italic">Care for headaches, nerve symptoms, movement concerns, and neurological follow-up.</p>
+                    <p>Neurology visits are structured around listening carefully, documenting symptoms, and building practical next steps for diagnosis and treatment.</p>
                   </div>
                   <div class="col-lg-4 text-center order-1 order-lg-2">
-                    <img src="assets/img/departments-2.jpg" alt="" class="img-fluid">
+                    <img src="assets/img/departments-2.jpg" alt="Neurology consultation room" class="img-fluid">
                   </div>
                 </div>
               </div>
               <div class="tab-pane" id="departments-tab-3">
                 <div class="row">
                   <div class="col-lg-8 details order-2 order-lg-1">
-                    <h3>Impedit facilis occaecati odio neque aperiam sit</h3>
-                    <p class="fst-italic">Eos voluptatibus quo. Odio similique illum id quidem non enim fuga. Qui natus non sunt dicta dolor et. In asperiores velit quaerat perferendis aut</p>
-                    <p>Iure officiis odit rerum. Harum sequi eum illum corrupti culpa veritatis quisquam. Neque necessitatibus illo rerum eum ut. Commodi ipsam minima molestiae sed laboriosam a iste odio. Earum odit nesciunt fugiat sit ullam. Soluta et harum voluptatem optio quae</p>
+                    <h3>Hepatology</h3>
+                    <p class="fst-italic">Focused liver-health consultations, monitoring, and prevention advice.</p>
+                    <p>Patients receive careful review of history, test results, and treatment options with documentation that supports ongoing follow-up.</p>
                   </div>
                   <div class="col-lg-4 text-center order-1 order-lg-2">
-                    <img src="assets/img/departments-3.jpg" alt="" class="img-fluid">
+                    <img src="assets/img/departments-3.jpg" alt="Hepatology specialist reviewing notes" class="img-fluid">
                   </div>
                 </div>
               </div>
               <div class="tab-pane" id="departments-tab-4">
                 <div class="row">
                   <div class="col-lg-8 details order-2 order-lg-1">
-                    <h3>Fuga dolores inventore laboriosam ut est accusamus laboriosam dolore</h3>
-                    <p class="fst-italic">Totam aperiam accusamus. Repellat consequuntur iure voluptas iure porro quis delectus</p>
-                    <p>Eaque consequuntur consequuntur libero expedita in voluptas. Nostrum ipsam necessitatibus aliquam fugiat debitis quis velit. Eum ex maxime error in consequatur corporis atque. Eligendi asperiores sed qui veritatis aperiam quia a laborum inventore</p>
+                    <h3>Pediatrics</h3>
+                    <p class="fst-italic">Friendly, family-centered care for children and adolescents.</p>
+                    <p>Our pediatric team supports routine visits, symptom review, and parent communication with a calm and organized experience.</p>
                   </div>
                   <div class="col-lg-4 text-center order-1 order-lg-2">
-                    <img src="assets/img/departments-4.jpg" alt="" class="img-fluid">
+                    <img src="assets/img/departments-4.jpg" alt="Pediatric care consultation" class="img-fluid">
                   </div>
                 </div>
               </div>
               <div class="tab-pane" id="departments-tab-5">
                 <div class="row">
                   <div class="col-lg-8 details order-2 order-lg-1">
-                    <h3>Est eveniet ipsam sindera pad rone matrelat sando reda</h3>
-                    <p class="fst-italic">Omnis blanditiis saepe eos autem qui sunt debitis porro quia.</p>
-                    <p>Exercitationem nostrum omnis. Ut reiciendis repudiandae minus. Omnis recusandae ut non quam ut quod eius qui. Ipsum quia odit vero atque qui quibusdam amet. Occaecati sed est sint aut vitae molestiae voluptate vel</p>
+                    <h3>Eye Care</h3>
+                    <p class="fst-italic">Vision concerns, eye-health checkups, and referral-ready care notes.</p>
+                    <p>Eye-care visits focus on clear evaluation, practical treatment guidance, and timely specialist coordination when needed.</p>
                   </div>
                   <div class="col-lg-4 text-center order-1 order-lg-2">
-                    <img src="assets/img/departments-5.jpg" alt="" class="img-fluid">
+                    <img src="assets/img/departments-5.jpg" alt="Eye care diagnostic equipment" class="img-fluid">
                   </div>
                 </div>
               </div>
@@ -547,7 +592,7 @@ $visits_count_data = $selectVisitsCount->fetch();
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Doctors</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <p>A focused clinical team with the experience to support everyday care and specialist follow-up.</p>
       </div><!-- End Section Title -->
 
       <div class="container">
@@ -556,11 +601,11 @@ $visits_count_data = $selectVisitsCount->fetch();
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
             <div class="team-member d-flex align-items-start">
-              <div class="pic"><img src="assets/img/doctors/doctors-1.jpg" class="img-fluid" alt=""></div>
+              <div class="pic"><img src="assets/img/doctors/doctors-1.jpg" class="img-fluid" alt="Dr. Duro Aliti"></div>
               <div class="member-info">
                 <h4>Duro Aliti</h4>
                 <span>Chief Medical Officer</span>
-                <p>Explicabo voluptatem mollitia et repellat qui dolorum quasi</p>
+                <p>Leads clinical standards, quality review, and coordinated care across the clinic.</p>
                 <div class="social">
                   <a href=""><i class="bi bi-twitter-x"></i></a>
                   <a href=""><i class="bi bi-facebook"></i></a>
@@ -573,11 +618,11 @@ $visits_count_data = $selectVisitsCount->fetch();
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="200">
             <div class="team-member d-flex align-items-start">
-              <div class="pic"><img src="assets/img/doctors/doctors-2.jpg" class="img-fluid" alt=""></div>
+              <div class="pic"><img src="assets/img/doctors/doctors-2.jpg" class="img-fluid" alt="Dr. Sara Fazliu"></div>
               <div class="member-info">
                 <h4>Sara Fazliu</h4>
                 <span>Anesthesiologist</span>
-                <p>Aut maiores voluptates amet et quis praesentium qui senda para</p>
+                <p>Supports safe procedures, patient comfort, and careful peri-visit planning.</p>
                 <div class="social">
                   <a href=""><i class="bi bi-twitter-x"></i></a>
                   <a href=""><i class="bi bi-facebook"></i></a>
@@ -590,11 +635,11 @@ $visits_count_data = $selectVisitsCount->fetch();
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="300">
             <div class="team-member d-flex align-items-start">
-              <div class="pic"><img src="assets/img/doctors/doctors-3.jpg" class="img-fluid" alt=""></div>
+              <div class="pic"><img src="assets/img/doctors/doctors-3.jpg" class="img-fluid" alt="Dr. Bleron Hyseni"></div>
               <div class="member-info">
                 <h4>Bleron Hyseni</h4>
                 <span>Cardiology</span>
-                <p>Quisquam facilis cum velit laborum corrupti fuga rerum quia</p>
+                <p>Focused on cardiac prevention, rhythm concerns, and practical treatment plans.</p>
                 <div class="social">
                   <a href=""><i class="bi bi-twitter-x"></i></a>
                   <a href=""><i class="bi bi-facebook"></i></a>
@@ -607,11 +652,11 @@ $visits_count_data = $selectVisitsCount->fetch();
 
           <div class="col-lg-6" data-aos="fade-up" data-aos-delay="400">
             <div class="team-member d-flex align-items-start">
-              <div class="pic"><img src="assets/img/doctors/doctors-4.jpg" class="img-fluid" alt=""></div>
+              <div class="pic"><img src="assets/img/doctors/doctors-4.jpg" class="img-fluid" alt="Dr. Ana Karenina"></div>
               <div class="member-info">
                 <h4>Ana Karenina</h4>
                 <span>Neurosurgeon</span>
-                <p>Dolorum tempora officiis odit laborum officiis et et accusamus</p>
+                <p>Provides neurological assessment with clear explanations and follow-up guidance.</p>
                 <div class="social">
                   <a href=""><i class="bi bi-twitter-x"></i></a>
                   <a href=""><i class="bi bi-facebook"></i></a>
@@ -634,7 +679,7 @@ $visits_count_data = $selectVisitsCount->fetch();
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Frequently Asked Questions</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <p>Answers to the questions patients usually ask before booking or managing a visit.</p>
       </div><!-- End Section Title -->
 
       <div class="container">
@@ -646,49 +691,49 @@ $visits_count_data = $selectVisitsCount->fetch();
             <div class="faq-container">
 
               <div class="faq-item faq-active">
-                <h3>Non consectetur a erat nam at lectus urna duis?</h3>
+                <h3>How do I request an appointment?</h3>
                 <div class="faq-content">
-                  <p>Feugiat pretium nibh ipsum consequat. Tempus iaculis urna id volutpat lacus laoreet non curabitur gravida. Venenatis lectus magna fringilla urna porttitor rhoncus dolor purus non.</p>
+                  <p>Use the appointment form on this page with your preferred date and time. The clinic team reviews each request and follows up to confirm availability.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
 
               <div class="faq-item">
-                <h3>Feugiat scelerisque varius morbi enim nunc faucibus?</h3>
+                <h3>Can patients view visit history?</h3>
                 <div class="faq-content">
-                  <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>
+                  <p>Registered patients with recorded visits can access their visit history after logging in, including diagnosis and treatment notes entered by the doctor.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
 
               <div class="faq-item">
-                <h3>Dolor sit amet consectetur adipiscing elit pellentesque?</h3>
+                <h3>Which departments are available?</h3>
                 <div class="faq-content">
-                  <p>Eleifend mi in nulla posuere sollicitudin aliquam ultrices sagittis orci. Faucibus pulvinar elementum integer enim. Sem nulla pharetra diam sit amet nisl suscipit. Rutrum tellus pellentesque eu tincidunt. Lectus urna duis convallis convallis tellus. Urna molestie at elementum eu facilisis sed odio morbi quis</p>
+                  <p>Medilab currently presents cardiology, neurology, hepatology, pediatrics, and eye care departments for common outpatient needs.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
 
               <div class="faq-item">
-                <h3>Ac odio tempor orci dapibus. Aliquam eleifend mi in nulla?</h3>
+                <h3>What should I bring to my visit?</h3>
                 <div class="faq-content">
-                  <p>Dolor sit amet consectetur adipiscing elit pellentesque habitant morbi. Id interdum velit laoreet id donec ultrices. Fringilla phasellus faucibus scelerisque eleifend donec pretium. Est pellentesque elit ullamcorper dignissim. Mauris ultrices eros in cursus turpis massa tincidunt dui.</p>
+                  <p>Bring identification, previous medical notes if available, and a list of current medications. This helps the doctor document your care accurately.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
 
               <div class="faq-item">
-                <h3>Tempus quam pellentesque nec nam aliquam sem et tortor?</h3>
+                <h3>Can doctors manage appointments?</h3>
                 <div class="faq-content">
-                  <p>Molestie a iaculis at erat pellentesque adipiscing commodo. Dignissim suspendisse in est ante in. Nunc vel risus commodo viverra maecenas accumsan. Sit amet nisl suscipit adipiscing bibendum est. Purus gravida quis blandit turpis cursus in</p>
+                  <p>Administrative users can review pending appointments, mark completed visits, and manage patient records through the dashboard.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
 
               <div class="faq-item">
-                <h3>Perspiciatis quod quo quos nulla quo illum ullam?</h3>
+                <h3>Is the website mobile friendly?</h3>
                 <div class="faq-content">
-                  <p>Enim ea facilis quaerat voluptas quidem et dolorem. Quis et consequatur non sed in suscipit sequi. Distinctio ipsam dolore et.</p>
+                  <p>Yes. The public website and key dashboard views are designed to adapt cleanly across desktop, tablet, and mobile screens.</p>
                 </div>
                 <i class="faq-toggle bi bi-chevron-right"></i>
               </div><!-- End Faq item-->
@@ -713,8 +758,7 @@ $visits_count_data = $selectVisitsCount->fetch();
           <div class="col-lg-5 info" data-aos="fade-up" data-aos-delay="100">
             <h3>Testimonials</h3>
             <p>
-              Ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate
-              velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.
+              Patients value care that feels calm, organized, and easy to understand. These stories reflect the experience Medilab is built to deliver.
             </p>
           </div>
 
@@ -743,8 +787,8 @@ $visits_count_data = $selectVisitsCount->fetch();
                     <div class="d-flex">
                       <img src="assets/img/testimonials/testimonials-1.jpg" class="testimonial-img flex-shrink-0" alt="">
                       <div>
-                        <h3>Saul Goodman</h3>
-                        <h4>Ceo &amp; Founder</h4>
+                        <h3>Arben K.</h3>
+                        <h4>Cardiology patient</h4>
                         <div class="stars">
                           <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                         </div>
@@ -752,7 +796,7 @@ $visits_count_data = $selectVisitsCount->fetch();
                     </div>
                     <p>
                       <i class="bi bi-quote quote-icon-left"></i>
-                      <span>Proin iaculis purus consequat sem cure digni ssim donec porttitora entum suscipit rhoncus. Accusantium quam, ultricies eget id, aliquam eget nibh et. Maecen aliquam, risus at semper.</span>
+                      <span>The appointment was simple to request, and the doctor explained the diagnosis in a way my family could understand.</span>
                       <i class="bi bi-quote quote-icon-right"></i>
                     </p>
                   </div>
@@ -763,8 +807,8 @@ $visits_count_data = $selectVisitsCount->fetch();
                     <div class="d-flex">
                       <img src="assets/img/testimonials/testimonials-2.jpg" class="testimonial-img flex-shrink-0" alt="">
                       <div>
-                        <h3>Sara Wilsson</h3>
-                        <h4>Designer</h4>
+                        <h3>Elira M.</h3>
+                        <h4>Parent</h4>
                         <div class="stars">
                           <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                         </div>
@@ -772,7 +816,7 @@ $visits_count_data = $selectVisitsCount->fetch();
                     </div>
                     <p>
                       <i class="bi bi-quote quote-icon-left"></i>
-                      <span>Export tempor illum tamen malis malis eram quae irure esse labore quem cillum quid cillum eram malis quorum velit fore eram velit sunt aliqua noster fugiat irure amet legam anim culpa.</span>
+                      <span>Our pediatric visit felt calm and respectful. The team documented everything clearly and gave us practical next steps.</span>
                       <i class="bi bi-quote quote-icon-right"></i>
                     </p>
                   </div>
@@ -783,8 +827,8 @@ $visits_count_data = $selectVisitsCount->fetch();
                     <div class="d-flex">
                       <img src="assets/img/testimonials/testimonials-3.jpg" class="testimonial-img flex-shrink-0" alt="">
                       <div>
-                        <h3>Jena Karlis</h3>
-                        <h4>Store Owner</h4>
+                        <h3>Mensur H.</h3>
+                        <h4>Follow-up patient</h4>
                         <div class="stars">
                           <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                         </div>
@@ -792,7 +836,7 @@ $visits_count_data = $selectVisitsCount->fetch();
                     </div>
                     <p>
                       <i class="bi bi-quote quote-icon-left"></i>
-                      <span>Enim nisi quem export duis labore cillum quae magna enim sint quorum nulla quem veniam duis minim tempor labore quem eram duis noster aute amet eram fore quis sint minim.</span>
+                      <span>I liked being able to see my visit history. It made the follow-up feel much more organized.</span>
                       <i class="bi bi-quote quote-icon-right"></i>
                     </p>
                   </div>
@@ -803,8 +847,8 @@ $visits_count_data = $selectVisitsCount->fetch();
                     <div class="d-flex">
                       <img src="assets/img/testimonials/testimonials-4.jpg" class="testimonial-img flex-shrink-0" alt="">
                       <div>
-                        <h3>Matt Brandon</h3>
-                        <h4>Freelancer</h4>
+                        <h3>Nora S.</h3>
+                        <h4>Neurology patient</h4>
                         <div class="stars">
                           <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                         </div>
@@ -812,7 +856,7 @@ $visits_count_data = $selectVisitsCount->fetch();
                     </div>
                     <p>
                       <i class="bi bi-quote quote-icon-left"></i>
-                      <span>Fugiat enim eram quae cillum dolore dolor amet nulla culpa multos export minim fugiat minim velit minim dolor enim duis veniam ipsum anim magna sunt elit fore quem dolore labore illum veniam.</span>
+                      <span>The specialist listened carefully, reviewed my symptoms, and gave me a treatment plan that was easy to follow.</span>
                       <i class="bi bi-quote quote-icon-right"></i>
                     </p>
                   </div>
@@ -823,8 +867,8 @@ $visits_count_data = $selectVisitsCount->fetch();
                     <div class="d-flex">
                       <img src="assets/img/testimonials/testimonials-5.jpg" class="testimonial-img flex-shrink-0" alt="">
                       <div>
-                        <h3>John Larson</h3>
-                        <h4>Entrepreneur</h4>
+                        <h3>Driton A.</h3>
+                        <h4>Primary care patient</h4>
                         <div class="stars">
                           <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
                         </div>
@@ -832,7 +876,7 @@ $visits_count_data = $selectVisitsCount->fetch();
                     </div>
                     <p>
                       <i class="bi bi-quote quote-icon-left"></i>
-                      <span>Quis quorum aliqua sint quem legam fore sunt eram irure aliqua veniam tempor noster veniam enim culpa labore duis sunt culpa nulla illum cillum fugiat legam esse veniam culpa fore nisi cillum quid.</span>
+                      <span>Medilab feels professional from the first click to the visit itself. The process is clear, fast, and reassuring.</span>
                       <i class="bi bi-quote quote-icon-right"></i>
                     </p>
                   </div>
@@ -856,7 +900,7 @@ $visits_count_data = $selectVisitsCount->fetch();
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Gallery</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <p>A look at the clinic environment, care spaces, and medical team experience.</p>
       </div><!-- End Section Title -->
 
       <div class="container-fluid" data-aos="fade-up" data-aos-delay="100">
@@ -866,7 +910,7 @@ $visits_count_data = $selectVisitsCount->fetch();
           <div class="col-lg-3 col-md-4">
             <div class="gallery-item">
               <a href="assets/img/gallery/gallery-1.jpg" class="glightbox" data-gallery="images-gallery">
-                <img src="assets/img/gallery/gallery-1.jpg" alt="" class="img-fluid">
+                <img src="assets/img/gallery/gallery-1.jpg" alt="Clinic reception area" class="img-fluid">
               </a>
             </div>
           </div><!-- End Gallery Item -->
@@ -874,7 +918,7 @@ $visits_count_data = $selectVisitsCount->fetch();
           <div class="col-lg-3 col-md-4">
             <div class="gallery-item">
               <a href="assets/img/gallery/gallery-2.jpg" class="glightbox" data-gallery="images-gallery">
-                <img src="assets/img/gallery/gallery-2.jpg" alt="" class="img-fluid">
+                <img src="assets/img/gallery/gallery-2.jpg" alt="Medical consultation room" class="img-fluid">
               </a>
             </div>
           </div><!-- End Gallery Item -->
@@ -882,7 +926,7 @@ $visits_count_data = $selectVisitsCount->fetch();
           <div class="col-lg-3 col-md-4">
             <div class="gallery-item">
               <a href="assets/img/gallery/gallery-3.jpg" class="glightbox" data-gallery="images-gallery">
-                <img src="assets/img/gallery/gallery-3.jpg" alt="" class="img-fluid">
+                <img src="assets/img/gallery/gallery-3.jpg" alt="Doctor preparing patient care notes" class="img-fluid">
               </a>
             </div>
           </div><!-- End Gallery Item -->
@@ -890,7 +934,7 @@ $visits_count_data = $selectVisitsCount->fetch();
           <div class="col-lg-3 col-md-4">
             <div class="gallery-item">
               <a href="assets/img/gallery/gallery-4.jpg" class="glightbox" data-gallery="images-gallery">
-                <img src="assets/img/gallery/gallery-4.jpg" alt="" class="img-fluid">
+                <img src="assets/img/gallery/gallery-4.jpg" alt="Clinic treatment area" class="img-fluid">
               </a>
             </div>
           </div><!-- End Gallery Item -->
@@ -898,7 +942,7 @@ $visits_count_data = $selectVisitsCount->fetch();
           <div class="col-lg-3 col-md-4">
             <div class="gallery-item">
               <a href="assets/img/gallery/gallery-5.jpg" class="glightbox" data-gallery="images-gallery">
-                <img src="assets/img/gallery/gallery-5.jpg" alt="" class="img-fluid">
+                <img src="assets/img/gallery/gallery-5.jpg" alt="Modern diagnostic equipment" class="img-fluid">
               </a>
             </div>
           </div><!-- End Gallery Item -->
@@ -906,7 +950,7 @@ $visits_count_data = $selectVisitsCount->fetch();
           <div class="col-lg-3 col-md-4">
             <div class="gallery-item">
               <a href="assets/img/gallery/gallery-6.jpg" class="glightbox" data-gallery="images-gallery">
-                <img src="assets/img/gallery/gallery-6.jpg" alt="" class="img-fluid">
+                <img src="assets/img/gallery/gallery-6.jpg" alt="Patient care environment" class="img-fluid">
               </a>
             </div>
           </div><!-- End Gallery Item -->
@@ -914,7 +958,7 @@ $visits_count_data = $selectVisitsCount->fetch();
           <div class="col-lg-3 col-md-4">
             <div class="gallery-item">
               <a href="assets/img/gallery/gallery-7.jpg" class="glightbox" data-gallery="images-gallery">
-                <img src="assets/img/gallery/gallery-7.jpg" alt="" class="img-fluid">
+                <img src="assets/img/gallery/gallery-7.jpg" alt="Medical team workspace" class="img-fluid">
               </a>
             </div>
           </div><!-- End Gallery Item -->
@@ -922,7 +966,7 @@ $visits_count_data = $selectVisitsCount->fetch();
           <div class="col-lg-3 col-md-4">
             <div class="gallery-item">
               <a href="assets/img/gallery/gallery-8.jpg" class="glightbox" data-gallery="images-gallery">
-                <img src="assets/img/gallery/gallery-8.jpg" alt="" class="img-fluid">
+                <img src="assets/img/gallery/gallery-8.jpg" alt="Clinic corridor and care rooms" class="img-fluid">
               </a>
             </div>
           </div><!-- End Gallery Item -->
@@ -939,7 +983,7 @@ $visits_count_data = $selectVisitsCount->fetch();
       <!-- Section Title -->
       <div class="container section-title" data-aos="fade-up">
         <h2>Contact</h2>
-        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+        <p>Questions before booking? Send a message or contact the clinic team directly.</p>
       </div><!-- End Section Title -->
 
       <div class="mb-5" data-aos="fade-up" data-aos-delay="200">
@@ -955,7 +999,7 @@ $visits_count_data = $selectVisitsCount->fetch();
               <i class="bi bi-geo-alt flex-shrink-0"></i>
               <div>
                 <h3>Location</h3>
-                <p>A108 Adam Street, New York, NY 535022</p>
+                <p>Healthcare Avenue 24, Pristina 10000</p>
               </div>
             </div><!-- End Info Item -->
 
@@ -963,7 +1007,7 @@ $visits_count_data = $selectVisitsCount->fetch();
               <i class="bi bi-telephone flex-shrink-0"></i>
               <div>
                 <h3>Call Us</h3>
-                <p>+1 5589 55488 55</p>
+                <p>+1 558 955 4885</p>
               </div>
             </div><!-- End Info Item -->
 
@@ -971,7 +1015,7 @@ $visits_count_data = $selectVisitsCount->fetch();
               <i class="bi bi-envelope flex-shrink-0"></i>
               <div>
                 <h3>Email Us</h3>
-                <p>info@example.com</p>
+                <p>care@medilab.com</p>
               </div>
             </div><!-- End Info Item -->
 
@@ -1018,14 +1062,14 @@ $visits_count_data = $selectVisitsCount->fetch();
     <div class="container footer-top">
       <div class="row gy-4">
         <div class="col-lg-4 col-md-6 footer-about">
-          <a href="index.html" class="logo d-flex align-items-center">
+          <a href="index.php" class="logo d-flex align-items-center">
             <span class="sitename">Medilab</span>
           </a>
           <div class="footer-contact pt-3">
-            <p>A108 Adam Street</p>
-            <p>New York, NY 535022</p>
-            <p class="mt-3"><strong>Phone:</strong> <span>+1 5589 55488 55</span></p>
-            <p><strong>Email:</strong> <span>info@example.com</span></p>
+            <p>Healthcare Avenue 24</p>
+            <p>Pristina 10000</p>
+            <p class="mt-3"><strong>Phone:</strong> <span>+1 558 955 4885</span></p>
+            <p><strong>Email:</strong> <span>care@medilab.com</span></p>
           </div>
           <div class="social-links d-flex mt-4">
             <a href=""><i class="bi bi-twitter-x"></i></a>
@@ -1038,44 +1082,44 @@ $visits_count_data = $selectVisitsCount->fetch();
         <div class="col-lg-2 col-md-3 footer-links">
           <h4>Useful Links</h4>
           <ul>
-            <li><a href="#">Home</a></li>
-            <li><a href="#">About us</a></li>
-            <li><a href="#">Services</a></li>
-            <li><a href="#">Terms of service</a></li>
-            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#about">About us</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="#contact">Contact</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
           <h4>Our Services</h4>
           <ul>
-            <li><a href="#">Web Design</a></li>
-            <li><a href="#">Web Development</a></li>
-            <li><a href="#">Product Management</a></li>
-            <li><a href="#">Marketing</a></li>
-            <li><a href="#">Graphic Design</a></li>
+            <li><a href="#services">Primary care</a></li>
+            <li><a href="#services">Diagnostics review</a></li>
+            <li><a href="#services">Medication guidance</a></li>
+            <li><a href="#services">Patient records</a></li>
+            <li><a href="#services">Follow-up planning</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Hic solutasetp</h4>
+          <h4>Departments</h4>
           <ul>
-            <li><a href="#">Molestiae accusamus iure</a></li>
-            <li><a href="#">Excepturi dignissimos</a></li>
-            <li><a href="#">Suscipit distinctio</a></li>
-            <li><a href="#">Dilecta</a></li>
-            <li><a href="#">Sit quas consectetur</a></li>
+            <li><a href="#departments">Cardiology</a></li>
+            <li><a href="#departments">Neurology</a></li>
+            <li><a href="#departments">Hepatology</a></li>
+            <li><a href="#departments">Pediatrics</a></li>
+            <li><a href="#departments">Eye Care</a></li>
           </ul>
         </div>
 
         <div class="col-lg-2 col-md-3 footer-links">
-          <h4>Nobis illum</h4>
+          <h4>Patient Tools</h4>
           <ul>
-            <li><a href="#">Ipsam</a></li>
-            <li><a href="#">Laudantium dolorum</a></li>
-            <li><a href="#">Dinera</a></li>
-            <li><a href="#">Trodelas</a></li>
-            <li><a href="#">Flexo</a></li>
+            <li><a href="register.php">Create account</a></li>
+            <li><a href="loginPatient.php">Patient login</a></li>
+            <li><a href="#appointment">Request appointment</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#doctors">Meet doctors</a></li>
           </ul>
         </div>
 
@@ -1110,7 +1154,7 @@ $visits_count_data = $selectVisitsCount->fetch();
   <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
   <!-- Main JS File -->
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=20260607"></script>
 
 </body>
 

@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <title>Doctor Login | Medilab</title>
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
       <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
 
 
@@ -22,7 +22,7 @@ body {
   font-size: 16px;
   font-weight: 400;
   color: #666666;
-  background: #eaeff4;
+  background: linear-gradient(135deg, #eef7ff, #ffffff);
 }
 
 .wrapper {
@@ -43,7 +43,9 @@ body {
   height: auto;
   display: flex;
   background: #ffffff;
-  box-shadow: 0 0 5px #999999;
+  border-radius: 8px;
+  box-shadow: 0 24px 70px rgba(13, 43, 73, 0.18);
+  overflow: hidden;
 }
 
 .credit {
@@ -72,7 +74,7 @@ body {
   width: 60%;
   -webkit-clip-path: polygon(0 0, 0% 100%, 100% 0);
   clip-path: polygon(0 0, 0% 100%, 100% 0);
-  background: #1977CC;
+  background: linear-gradient(145deg, #0f6fc9, #1595b7);
 }
 
 .col-right {
@@ -124,7 +126,7 @@ body {
   font-size: 16px;
   letter-spacing: 1px;
   text-decoration: none;
-  border-radius: 30px;
+  border-radius: 8px;
   color: #ffffff;
   outline: none;
   border: 1px solid #ffffff;
@@ -191,7 +193,7 @@ body {
   padding: 0 10px;
   outline: none;
   border: 1px solid #cccccc;
-  border-radius: 30px;
+  border-radius: 8px;
 }
 
 .login-form input:focus {
@@ -209,7 +211,7 @@ body {
   cursor: pointer;
   background: transparent;
   border: 1px solid #1977CC;
-  border-radius: 30px;
+  border-radius: 8px;
   box-shadow: inset 0 0 0 0 #1977CC;
   transition: .3s;
   -webkit-transition: .3s;
@@ -231,13 +233,13 @@ body {
     <div class="container mt-lg-5">
         <div class="col-left">
         <div class="login-text">
-            <h2> Welcome  <i class=" fa-solid fa-user"></i></h2>
+            <h2>Welcome to Medilab <i class=" fa-solid fa-user-doctor"></i></h2>
+            <p>Access appointments, patient records, and clinic workflows from your dashboard.</p>
         </div>
         </div>
         <div class="col-right">
         <div class="login-form">
             <h2>Login</h2>
-            <form>
             <p>
                 <label>Username or email address<span>*</span></label>
                 <input type="text" class="form-control mb-3" id="inputUsername" placeholder="Username" name="username"/><br>
@@ -250,9 +252,8 @@ body {
             <button class="btn btn-success btn-lg" type="submit" name="submit">Login</button>
             </p>
             <p>
-                <a href="">Forget Password?</a>
+                <a href="index.php">Return to homepage</a>
             </p>
-            </form>
         </div>
         </div>
     </div>

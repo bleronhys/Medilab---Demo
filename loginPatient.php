@@ -1,299 +1,119 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-
-<style>
-    /* General Styles */
-body {
-    margin: 0;
-    padding: 0;
-    background-color: #1977CC;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-}
-
-/* Background Box (Hidden on Mobile) */
-#box {
-    height: 200px;
-    width: 80%;
-    max-width: 1000px;
-    border: 4px white solid;
-    border-radius: 5px;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* Main Container */
-#main {
-    height: 400px;
-    width: 90%;
-    max-width: 450px;
-    background-color: white;
-    border-radius: 5px;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 99;
-}
-
-/* Forms (Login & Signup) */
-#loginform, #signupform {
-    position: absolute;
-    width: 25%;
-    max-width: 350px;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    z-index: 999;
-}
-
-#signupform {
-    visibility: hidden;
-}
-
-/* Headings */
-#loginform h1, #signupform h1 {
-    font-family: Arial, sans-serif;
-    font-size: 25px;
-    color: #1977CC;
-}
-
-/* Input Fields */
-#loginform input, #signupform input {
-    height: 40px;
-    width: 100%;
-    max-width: 300px;
-    border: none;
-    outline: none;
-    border-bottom: 1px solid black;
-    margin: 5px 0;
-}
-
-/* Buttons */
-#loginform button, #signupform button {
-    height: 35px;
-    width: 130px;
-    background-color: #1977CC;
-    font-family: monospace;
-    font-size: 16px;
-    color: white;
-    border: none;
-    outline: none;
-    border-radius: 5px;
-    margin-top: 30px;
-    cursor: pointer;
-    transition:all 0.3s ease-in-out;
-}
-
-#loginform button:hover, #signupform button:hover {
-    background-color: #EEEEEE;
-    color: #2d2d2d;
-    border: 1px solid black;
-}
-
-/* Login & Signup Toggle Buttons */
-#login_btn, #signup_btn {
-    height: 35px;
-    width: 120px;
-    background-color: transparent;
-    color: white;
-    border: 1px solid white;
-    border-radius: 5px;
-    outline: none;
-    cursor: pointer;
-    transition: all 0.5s;
-    position: absolute;
-    bottom: -50px;
-}
-
-#signup_btn {
-    left: 20%;
-}
-
-#login_btn {
-    right: 20%;
-}
-
-#login_btn:hover, #signup_btn:hover {
-    background-color: white;
-    color: #2d2d2d;
-}
-
-/* Messages */
-#login_msg, #signup_msg {
-    font-family: Arial, sans-serif;
-    font-size: 20px;
-    color: white;
-    position: absolute;
-    top: 20%;
-    text-align: center;
-    width: 100%;
-}
-
-#signup_msg {
-    left: auto;
-}
-
-/* Responsive Design */
-@media screen and (max-width: 768px) {
-    #box {
-        width: 100%;
-        height: auto;
-        padding: 20px;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patient Login | Medilab</title>
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+  <style>
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      color: #17324d;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, rgba(15, 111, 201, 0.94), rgba(21, 149, 183, 0.9)), url("assets/img/about.jpg") center/cover;
     }
 
-    #main {
-        width: 100%;
-        max-width: 400px;
-        height: auto;
-        padding: 20px;
-        position: static; /* Remove absolute positioning */
-        transform: none; /* Reset transform */
+    .login-card {
+      width: 100%;
+      max-width: 460px;
+      padding: 36px;
+      background: rgba(255, 255, 255, 0.98);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      border-radius: 8px;
+      box-shadow: 0 24px 70px rgba(13, 43, 73, 0.28);
     }
 
-    #loginform, #signupform {
-        width: 100%;
-        max-width: 100%;
-        padding: 15px;
-        position: static;
-        transform: none;
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      background: linear-gradient(145deg, #0f6fc9, #1595b7);
+      border-radius: 16px;
+      box-shadow: 0 16px 35px rgba(15, 111, 201, 0.25);
+      margin-bottom: 18px;
     }
 
-    #loginform input, #signupform input {
-        width: 100%;
-        max-width: 100%;
-        height: 40px;
-        border: 1px solid black;
-        margin: 5px 0;
-        padding: 10px;
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0;
     }
 
-    #login_btn, #signup_btn {
-        width: 120px;
-        font-size: 14px;
-        margin-top: 15px;
-        position: relative; /* Fix button positioning */
+    .intro {
+      margin-bottom: 26px;
+      color: #617487;
+      line-height: 1.6;
     }
 
-    #login_msg, #signup_msg {
-        font-size: 18px;
-        text-align: center;
-    }
-}
-
-@media screen and (max-width: 480px) {
-    #box {
-        width: 95%;
-        padding: 10px;
-        background-color:#fff;
+    .form-control {
+      min-height: 48px;
+      border: 1px solid #d8e4ee;
+      border-radius: 8px;
     }
 
-    #main {
-        display:none;
+    .form-control:focus {
+      border-color: #0f6fc9;
+      box-shadow: 0 0 0 4px rgba(15, 111, 201, 0.12);
     }
 
-    #loginform input, #signupform input {
-        font-size: 14px;
+    .btn-primary {
+      min-height: 48px;
+      border: 0;
+      border-radius: 8px;
+      font-weight: 700;
+      background: linear-gradient(145deg, #0f6fc9, #1595b7);
+      box-shadow: 0 14px 28px rgba(15, 111, 201, 0.24);
     }
 
-    #login_btn, #signup_btn {
-        width: 100%;
-        font-size: 14px;
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 34px rgba(15, 111, 201, 0.3);
     }
 
-    #login_msg, #signup_msg {
-        font-size: 16px;
+    a {
+      color: #0f6fc9;
+      font-weight: 700;
+      text-decoration: none;
     }
-}
 
-/* Login Link */
-#loginLink {
-    text-decoration: none;
-    color: #1977CC;
-    transition: all 0.3s ease-in-out;
-    display: block;
-    margin-top: 10px;
-}
-
-#loginLink:hover {
-    opacity: 0.5;
-}
-
-
-    </style>
+    a:hover {
+      color: #1595b7;
+    }
+  </style>
 </head>
 <body>
-    <div id="box">
-                <div id="main"></div>
+  <main class="login-card">
+    <div class="brand-mark" aria-hidden="true">
+      <i class="fa-solid fa-user"></i>
+    </div>
+    <h1>Patient login</h1>
+    <p class="intro">Sign in to request appointments and view your Medilab patient experience.</p>
 
-                    <div id="loginform">
-                        <form action="loginLogicPatient.php" method="POST">
-                            <h1>LOGIN</h1>
-                            <input type="text" class="form-control mb-3" id="inputUsername" placeholder="Username" name="username"/><br>
-                            <input type="password" class="form-control mb-3" id="inputPassword" placeholder="Password" name="password"/><br>
-                            <button class="btn btn-success btn-lg" type="submit" name="submit">Login</button> <br>
-                            <a href="register.php" id="loginLink">Have an account?Login here</a>                          
-                        </form>   
-                    </div>
+    <form action="loginLogicPatient.php" method="POST">
+      <div class="mb-3">
+        <label for="inputUsername" class="form-label">Username</label>
+        <input type="text" class="form-control" id="inputUsername" placeholder="Enter your username" name="username" required>
+      </div>
+      <div class="mb-3">
+        <label for="inputPassword" class="form-label">Password</label>
+        <input type="password" class="form-control" id="inputPassword" placeholder="Enter your password" name="password" required>
+      </div>
+      <button class="btn btn-primary w-100" type="submit" name="submit">Login</button>
+    </form>
 
-        </div>
+    <p class="text-center mt-4 mb-0">New patient? <a href="register.php">Create an account</a></p>
+  </main>
 
-  
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-  $(document).ready(function(){
-    $("#signup_btn").click(function(){
-      $("#main").stop().animate({left:"22.5%"},400)
-                 .animate({left:"30%"},500);
-      
-      $("#loginform").css("visibility","hidden").stop().animate({left:"25%"},400);
-
-      $("#signupform").css("visibility","visible").stop().animate({left:"17%"},400)
-                     .animate({left:"30%"},500);
-    });
-
-    $("#login_btn").click(function(){
-      $("#main").stop().animate({left:"77.5%"},400)
-                 .animate({left:"70%"},500);
-
-      $("#signupform").css("visibility","hidden").stop().animate({left:"75%"},400);
-
-      $("#loginform").css("visibility", "visible").stop().animate({left:"83.5%"},400)
-                     .animate({left:"70%"},500);
-    });
-  });
-</script>
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-
-
-
-    <!-- <div class="container">
-        <div class="row">
-            <div class= "col-lg-4 col-12 offset-lg-4 offset-0 d-flex align-items-center vh-100">
-                <form action="loginLogic.php" class="shadow p-5 rounded border" method="POST">
-                    <h1 class="mb-3">Log in Doctor</h1>
-                    <input type="text" class="form-control mb-3" id="inputUsername" placeholder="Username" name="username">
-                    <input type="password" class="form-control mb-3" id="inputPassword" placeholder="Password" name="password">
-                    <button class="btn btn-success btn-lg" type="submit" name="submit">Log in</button>
-                    <small>Don't have an account? <a href="docregister.php">Sing up</a></small>
-                </form>
-            </div>
-        </div>
-    </div> -->
-   
-   
-    <?php include("footer.php"); ?>

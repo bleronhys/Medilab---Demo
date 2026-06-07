@@ -1,93 +1,112 @@
-# FinalProjectphp 
+# Medilab Clinic Management Website
 
+Medilab is a responsive PHP/MySQL clinic website built as a portfolio-ready healthcare demo. It combines a polished public clinic website with patient registration, patient login, appointment requests, visit history, and an admin/doctor dashboard for managing patients and appointments.
 
+## Features
 
-## Getting started
+- Premium responsive landing page for a medical clinic
+- Patient registration and login
+- Doctor/admin login
+- Appointment request workflow
+- Contact/review form stored in MySQL
+- Patient records and visit history
+- Admin dashboard for patients, appointments, and visits
+- Responsive layouts for desktop, tablet, and mobile
+- Bootstrap, Bootstrap Icons, Font Awesome, AOS, Swiper, and GLightbox assets included locally
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Tech Stack
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- PHP
+- MySQL / MariaDB
+- PDO database access
+- Bootstrap 5
+- HTML, CSS, JavaScript
+- XAMPP-compatible local setup
 
-## Add your files
+## Project Structure
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/ee/gitlab-basics/add-file.html#add-a-file-using-the-command-line) or push an existing Git repository with the following command:
-
+```text
+assets/                 Frontend CSS, JS, images, and vendor assets
+forms/                  Contact form handler
+config.php              Local database connection
+config.example.php      Safe database configuration template
+ordinance (3).sql       Demo database schema and sample data
+index.php               Public landing page
+index1.php              Logged-in patient landing page
+login.php               Doctor/admin login
+loginPatient.php        Patient login
+register.php            Patient registration
+dashboard.php           Admin dashboard
+doctorDashboard.php     Appointment dashboard
+patientdashboard.php    Patient management
+visits.php              Patient visit history
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/hackathon324447/finalprojectphp.git
-git branch -M main
-git push -uf origin main
+
+## Local Setup
+
+1. Install XAMPP.
+2. Place the project folder in `htdocs`, for example:
+
+```text
+C:\xampp\htdocs\finalprojectphp
 ```
 
-## Integrate with your tools
+3. Start Apache and MySQL from the XAMPP Control Panel.
+4. Open phpMyAdmin and create a database named:
 
-- [ ] [Set up project integrations](https://gitlab.com/hackathon324447/finalprojectphp/-/settings/integrations)
+```text
+ordinance
+```
 
-## Collaborate with your team
+5. Import the SQL file:
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/ee/user/project/merge_requests/merge_when_pipeline_succeeds.html)
+```text
+ordinance (3).sql
+```
 
-## Test and Deploy
+6. Check database settings in `config.php`. By default it uses:
 
-Use the built-in continuous integration in GitLab.
+```text
+Host: localhost
+Database: ordinance
+User: root
+Password: empty
+```
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+7. Open the project in the browser:
 
-***
+```text
+http://localhost/finalprojectphp/index.php
+```
 
-# Editing this README
+## Demo Logins
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+After importing the included SQL file, you can use these demo accounts:
 
-## Suggestions for a good README
+```text
+Doctor/admin login
+URL: http://localhost/finalprojectphp/login.php
+Username: demo_doctor
+Password: demo123
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Patient login
+URL: http://localhost/finalprojectphp/loginPatient.php
+Username: demo_patient
+Password: demo123
+```
 
-## Name
-Choose a self-explaining name for your project.
+## Demo Notes
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+This project is intended as a portfolio/demo application. It uses sample medical and user data from the included SQL file. Do not use real patient data in this demo database.
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Before using this as a real production healthcare system, add a full security hardening pass, including CSRF protection, stricter authorization checks, audit logging, production hosting configuration, HTTPS, backups, and privacy compliance review.
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+## Portfolio Positioning
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+You can present this project as:
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+> A responsive clinic management website with patient registration, appointment requests, doctor/admin dashboards, and patient visit history built with PHP, MySQL, Bootstrap, and custom UI polish.
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+This project is provided for portfolio and educational use.

@@ -1,45 +1,38 @@
 <?php
-  /**
-  * Requires the "PHP Email Form" library
-  * The "PHP Email Form" library is available only in the pro version of the template
-  * The library should be uploaded to: vendor/php-email-form/php-email-form.php
-  * For more info and help: https://bootstrapmade.com/php-email-form/
-  */
+include_once("../config.php");
 
-  // Replace contact@example.com with your real receiving email address
-  $receiving_email_address = 'contact@example.com';
+header("Content-Type: text/plain; charset=UTF-8");
 
-  if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
-    include( $php_email_form );
-  } else {
-    die( 'Unable to load the "PHP Email Form" Library!');
-  }
+$name = trim($_POST['name'] ?? '');
+$email = trim($_POST['email'] ?? '');
+$number = trim($_POST['number'] ?? ($_POST['phone'] ?? ''));
+$date = trim($_POST['date'] ?? '');
+$time = trim($_POST['time'] ?? '09:00');
 
-  $contact = new PHP_Email_Form;
-  $contact->ajax = true;
-  
-  $contact->to = $receiving_email_address;
-  $contact->from_name = $_POST['name'];
-  $contact->from_email = $_POST['email'];
-  $contact->subject = 'Online Appointment Form';
+if ($name === '' || $email === '' || $number === '' || $date === '') {
+  http_response_code(422);
+  echo "Please complete all required appointment fields.";
+  exit;
+}
 
-  // Uncomment below code if you want to use SMTP to send emails. You need to enter your correct SMTP credentials
-  /*
-  $contact->smtp = array(
-    'host' => 'example.com',
-    'username' => 'example',
-    'password' => 'pass',
-    'port' => '587'
-  );
-  */
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+  http_response_code(422);
+  echo "Please enter a valid email address.";
+  exit;
+}
 
-  $contact->add_message( $_POST['name'], 'Name');
-  $contact->add_message( $_POST['email'], 'Email');
-  $contact->add_message( $_POST['phone'], 'Phone');
-  $contact->add_message( $_POST['date'], 'Appointment Date');
-  $contact->add_message( $_POST['department'], 'Department');
-  $contact->add_message( $_POST['doctor'], 'Doctor');
-  $contact->add_message( $_POST['message'], 'Message');
+$sql = "INSERT INTO appointments (name, email, number, date, time) VALUES (:name, :email, :number, :date, :time)";
+$insertAppointment = $conn->prepare($sql);
+$insertAppointment->bindParam(':name', $name);
+$insertAppointment->bindParam(':email', $email);
+$insertAppointment->bindParam(':number', $number);
+$insertAppointment->bindParam(':date', $date);
+$insertAppointment->bindParam(':time', $time);
 
-  echo $contact->send();
-?>
+if ($insertAppointment->execute()) {
+  echo "OK";
+  exit;
+}
+
+http_response_code(500);
+echo "Unable to submit your appointment. Please try again.";

@@ -42,16 +42,11 @@ CREATE TABLE `appointments` (
 --
 
 INSERT INTO `appointments` (`id`, `name`, `email`, `number`, `date`, `time`, `status`) VALUES
-(6, '1231', '213@1231.com', '123141', '2025-03-06', '00:00:00', 'Done'),
-(7, '1231', 'selmasheapii@gmail.com', '123141', '2025-03-05', '00:00:00', 'Done'),
-(8, 'selma', 'enis@gmail.com', '123141', '2025-03-12', '23:58:00', 'Done'),
-(9, 'selma', 'enis@gmail.com', '123141', '2025-03-12', '23:58:00', 'Done'),
-(10, 'selma', 'enis@gmail.com', '123141', '2025-03-12', '23:58:00', 'Done'),
-(11, 'selma', 'enis@gmail.com', '123141', '2025-03-12', '22:58:00', 'Done'),
-(12, 'selma', 'enis@gmail.com', '123141', '2025-03-12', '23:58:00', 'Done'),
-(13, 'enis', 'enis@gmail.com', '070605505', '2025-03-09', '11:05:00', 'Pending'),
-(14, 'enis 2', 'enis@gmail.com', '070605505', '2025-03-09', '11:05:00', 'Pending'),
-(15, 'mensur', 'mensur@gmail.com', '0631888376', '2025-03-19', '20:45:00', 'Pending');
+(1, 'Mira Collins', 'mira@demo.local', '5550102', '2026-06-10', '09:30:00', 'Pending'),
+(2, 'Arben Krasniqi', 'arben@demo.local', '5550103', '2026-06-11', '11:00:00', 'Pending'),
+(3, 'Elira Morina', 'elira@demo.local', '5550104', '2026-06-12', '14:15:00', 'Done'),
+(4, 'Nora Selimi', 'nora@demo.local', '5550105', '2026-06-13', '10:45:00', 'Pending'),
+(5, 'Driton Aliti', 'driton@demo.local', '5550106', '2026-06-14', '13:00:00', 'Done');
 
 -- --------------------------------------------------------
 
@@ -74,10 +69,11 @@ CREATE TABLE `doctors` (
 --
 
 INSERT INTO `doctors` (`id`, `name`, `lastname`, `number`, `username`, `email`, `password`) VALUES
-(1, 'bleron', 'hyseni', '071354953', 'bleronny', 'bleron@gmail.com', '$2y$10$OTyp5Ba0O5YRWedKywIzMef5dgDOkH0EWEpaygnZAIVeXD8ENf6oe'),
-(2, 'duro', 'aliti', '076600008', 'duro', 'duro@gmail.com', '$2y$10$ZNNfvshKeUJ/wqHyt6bSIu3GC3chxcTsS.arZT.AmDpO8UqsSaw36'),
-(3, 'ana', 'karenina', '071569134', 'Ana', 'ana@gmail.com', '$2y$10$HMvTfTkjQuaWhPLuoBLm2OmjDz7qqnN1PVAWMX0.GserkP3z8pNOy'),
-(4, 'sara', 'fazliu', '072643591', 'Sara', 'sara@gmail.com', '$2y$10$yQM88ChB9lYMfNSSdpqGae0lcB8yKsGb3ScWb8sTukstrI.6t0z5W');
+(1, 'bleron', 'hyseni', '071354953', 'bleronny', 'bleron@demo.local', '$2y$10$OTyp5Ba0O5YRWedKywIzMef5dgDOkH0EWEpaygnZAIVeXD8ENf6oe'),
+(2, 'duro', 'aliti', '076600008', 'duro', 'duro@demo.local', '$2y$10$ZNNfvshKeUJ/wqHyt6bSIu3GC3chxcTsS.arZT.AmDpO8UqsSaw36'),
+(3, 'ana', 'karenina', '071569134', 'Ana', 'ana@demo.local', '$2y$10$HMvTfTkjQuaWhPLuoBLm2OmjDz7qqnN1PVAWMX0.GserkP3z8pNOy'),
+(4, 'sara', 'fazliu', '072643591', 'Sara', 'sara@demo.local', '$2y$10$yQM88ChB9lYMfNSSdpqGae0lcB8yKsGb3ScWb8sTukstrI.6t0z5W'),
+(5, 'Demo', 'Doctor', '5550101', 'demo_doctor', 'doctor@demo.local', '$2y$10$X782bI.ARiQe0oNSu0Txf.LO5JOlqfELMc/ecA5zTpRS77niKfNQi');
 
 -- --------------------------------------------------------
 
@@ -99,13 +95,11 @@ CREATE TABLE `patients` (
 --
 
 INSERT INTO `patients` (`id`, `name`, `lastname`, `username`, `diagnosis`, `password`) VALUES
-(9, 'duro', 'aliti', 'duro', 'Arythmia', '$2y$10$yqP9GtvxMysVbDCJgA2cB.lbIkm8yvebXVyK/QJzEHJIy.JcK2oF2'),
-(12, 'ensar', 'ismaili', 'ensar', 'Arythmia', '$2y$10$4hvWYJE9ahUdNc1FEEs/KObs/so2FoGYZAZkBStMxGBUP5lewhDXy'),
-(13, 'filan', 'fisteku', 'filan', 'TBC', '$2y$10$7ojzyiQKQzS./gXG9f8gFu.BbXXLHxZQILC/zk9Tx9ASZ1RTC3aTC'),
-(14, 'vigan', 'vigan', 'vigan', 'TBC', '$2y$10$0JXTeSQDNwMuXsc6XPGA8O7MJBrN3A/7TvDHd/kA.ymuj2Fpv2taC'),
-(17, 'ens', 'enis', 'enis', 'tbc', '$2y$10$1w4ctXcMs3KOeQOqO3Ma5eZP4L/pZ0VoxLsI.UR8.ZYCac4GGvFxS'),
-(18, 'vigan', 'vigan ', 'vigan ', 'sober', '$2y$10$17y9gWYNHdffetDf6LTEqe.bQx/pR8wZmmyIDZlLJ5Mt00SbK0SZG'),
-(19, 'mensur', 'hyseni', 'mensur', 'sda', '$2y$10$IuA8..9Qptbgj8G4APXIoufyysIt9u4ObG9Rf1B/i/C/icuKuaNhK');
+(1, 'Mira', 'Collins', 'mira', 'Hypertension monitoring', '$2y$10$X782bI.ARiQe0oNSu0Txf.LO5JOlqfELMc/ecA5zTpRS77niKfNQi'),
+(2, 'Arben', 'Krasniqi', 'arben', 'Cardiology follow-up', '$2y$10$X782bI.ARiQe0oNSu0Txf.LO5JOlqfELMc/ecA5zTpRS77niKfNQi'),
+(3, 'Elira', 'Morina', 'elira', 'Pediatric consultation', '$2y$10$X782bI.ARiQe0oNSu0Txf.LO5JOlqfELMc/ecA5zTpRS77niKfNQi'),
+(4, 'Nora', 'Selimi', 'nora', 'Neurology review', '$2y$10$X782bI.ARiQe0oNSu0Txf.LO5JOlqfELMc/ecA5zTpRS77niKfNQi'),
+(5, 'Demo', 'Patient', 'demo_patient', 'General checkup', '$2y$10$X782bI.ARiQe0oNSu0Txf.LO5JOlqfELMc/ecA5zTpRS77niKfNQi');
 
 -- --------------------------------------------------------
 
@@ -125,9 +119,9 @@ CREATE TABLE `reviews` (
 --
 
 INSERT INTO `reviews` (`id`, `name`, `email`, `message`) VALUES
-(1, 'duro', 'duro@gmail.com', 'best one'),
-(2, 'bleron', 'bleron@gmail.com', 'This is the best clinic in town, I higly recommend!'),
-(3, 'ensar', 'ensar@gmail.com', 'i dont recommend this at all\r\n');
+(1, 'Mira Collins', 'mira@demo.local', 'The booking process was clear and the visit felt organized.'),
+(2, 'Arben Krasniqi', 'arben@demo.local', 'The doctor explained my follow-up plan clearly.'),
+(3, 'Elira Morina', 'elira@demo.local', 'A polished and reassuring patient experience.');
 
 -- --------------------------------------------------------
 
@@ -149,8 +143,9 @@ CREATE TABLE `visits` (
 --
 
 INSERT INTO `visits` (`id`, `visitdate`, `anamnesis`, `diagnosis`, `treatment`, `patient_id`) VALUES
-(1, '2025-03-04', 'lungs', 'tbc', 'antibiotics', 9),
-(2, '2025-03-30', 'grease', 'myocarditis', 'antibiotics', 19);
+(1, '2026-05-20', 'Routine blood pressure review', 'Hypertension monitoring', 'Continue current plan and review in 30 days', 1),
+(2, '2026-05-28', 'Intermittent palpitations', 'Cardiology follow-up', 'ECG review and lifestyle guidance', 2),
+(3, '2026-06-01', 'Routine portfolio demo visit', 'General checkup', 'Follow-up if symptoms change', 5);
 
 --
 -- Indexes for dumped tables
@@ -194,19 +189,19 @@ ALTER TABLE `visits`
 -- AUTO_INCREMENT for table `appointments`
 --
 ALTER TABLE `appointments`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `doctors`
 --
 ALTER TABLE `doctors`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `patients`
 --
 ALTER TABLE `patients`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=20;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `reviews`
@@ -218,7 +213,7 @@ ALTER TABLE `reviews`
 -- AUTO_INCREMENT for table `visits`
 --
 ALTER TABLE `visits`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
